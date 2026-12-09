@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B Harisankar | BCA Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- DYNAMIC ENTRY SCREEN -->
+<div id="entry" aria-label="Portfolio intro screen">
+  <div class="entry-inner">
+    <div class="sphere" aria-hidden="true">
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <div class="ring r3"></div>
+      <div class="sphere-core"></div>
+    </div>
+    <p class="type-eyebrow">Portfolio // 2026</p>
+    <div class="entry-title">B <span class="accent-word">Harisankar</span></div>
+    <div class="entry-bar"><i></i></div>
+    <p class="entry-hint">Scroll or click to enter</p>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<header class="nav">
+  <a href="#home" class="logo">Hari<span>.dev</span></a>
+  <button class="burger" id="burger" aria-label="Open menu">&#9776;</button>
+  <nav id="menu">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
+    <a href="#achievements">Achievements</a><a href="#projects">Projects</a>
+    <a href="#certifications">Certifications</a><a href="#activities">Activities</a>
+    <a href="#contact">Contact</a>
+    <button id="theme" class="icon-btn" aria-label="Toggle theme">&#9788;</button>
+  </nav>
+</header>
+
+<main>
+<!-- HERO -->
+<div class="hero-stage" id="heroStage">
+<section id="home" class="hero">
+  <div class="float f1">&lt;/&gt;</div><div class="float f2">{ }</div><div class="float f3">01</div><div class="float f4">print()</div>
+  <div class="hero-text">
+    <p class="type-eyebrow">Hello, I'm</p>
+    <h1 class="type-hero">B <span class="accent-word">Harisankar</span></h1>
+    <h2><span id="typed"></span><span class="cursor">|</span></h2>
+    <p class="muted">BCA in Generative AI &amp; Technology Management (1st Year) &middot; Jain University, Kochi</p>
+    <p class="intro">An enthusiastic BCA student passionate about programming, technology, problem-solving, and building creative digital solutions. Currently exploring the world of computer science and developing practical skills through projects and continuous learning.</p>
+    <div class="btns">
+      <a class="btn" href="#projects">View My Projects</a>
+      <a class="btn ghost" href="resume.pdf" download>Download Resume</a>
+    </div>
+    <div class="links"><a href="https://github.com/harisankar1705" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/b-harisankar-260280422" target="_blank" rel="noopener">LinkedIn</a></div>
+  </div>
+  <div class="photo-wrap">
+    <div class="photo-orbit" aria-hidden="true"><i></i></div>
+    <div class="photo" id="photoBox" role="button" tabindex="0" aria-label="Change profile photo"><img id="profileImg" src="profile.jpg" alt="B Harisankar"><span class="photo-edit">Change photo</span></div>
+  </div>
+</section>
+</div>
+
+<div class="page-emerge" id="pageEmerge">
+<!-- ABOUT -->
+<section id="about" class="section reveal">
+  <h2 class="title">About Me</h2>
+  <div class="grid3">
+    <article class="card"><h3>Education</h3><p>First-year student pursuing Bachelor in Computer Applications &mdash; Generative AI and Technology Management at Jain University, Kochi.</p></article>
+    <article class="card"><h3>Why BCA</h3><p>I took BCA because I wanted to build a strong foundation in computer applications and turn my interest in technology into a career. BCA gave me hands-on exposure to programming, databases, and software development early on, so I could start building real skills and projects, and it prepares me well for roles in IT or for further studies like MCA.</p></article>
+    <article class="card"><h3>Interests</h3><p>Programming, Generative AI, and building things that solve real problems.</p></article>
+    <article class="card"><h3>Learning Goals</h3><p>Strengthen fundamentals, build projects, and learn Git and databases.</p></article>
+    <article class="card"><h3>Career Aspirations</h3><p>Land internships, grow as a developer, and build my own brand through innovation.</p></article>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section alt reveal">
+  <h2 class="title">Technical Skills</h2>
+  <p class="muted">Core languages, web technologies, CS fundamentals, and tools.</p>
+  <div id="skillBox"></div>
+  <div id="ownerSkillForm" class="owner-skill-form">
+    <select id="skillCat" aria-label="Skill category">
+      <option value="Programming Languages">Programming Languages</option>
+      <option value="Web Development">Web Development</option>
+      <option value="CS Fundamentals">CS Fundamentals</option>
+      <option value="Tools & Platforms">Tools &amp; Platforms</option>
+    </select>
+    <input id="skillName" placeholder="Language or skill (e.g. C++)" aria-label="Language or skill name">
+    <input id="skillLevel" type="number" min="1" max="100" value="50" placeholder="%" aria-label="Skill level percentage">
+    <button class="btn" id="addSkillBtn" type="button">Add</button>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS (most important) -->
+<section id="achievements" class="section ach reveal">
+  <h2 class="title big">Achievements</h2>
+  <p class="muted">Sample placeholders only. Replace each with a genuine achievement in script.js.</p>
+  <div class="filters" id="filters"></div>
+  <div class="grid3" id="achGrid"></div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section reveal">
+  <h2 class="title">Projects</h2>
+  <div class="grid3" id="projGrid"></div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="section alt reveal">
+  <h2 class="title">Certifications</h2>
+  <div class="grid3" id="certGrid"></div>
+</section>
+
+<!-- ACTIVITIES + EDUCATION -->
+<section id="activities" class="section reveal">
+  <h2 class="title">Workshops &amp; Activities</h2>
+  <ul class="timeline">
+    <li><b>Sample: College workshop</b><span>Add date</span><p>Describe what you learned.</p></li>
+    <li><b>Sample: Hackathon</b><span>Add date</span><p>Describe your role and team.</p></li>
+    <li><b>Sample: Tech fest / seminar</b><span>Add date</span><p>Describe your participation.</p></li>
+    <li><b>Sample: Peer-learning session</b><span>Add date</span><p>Describe what you taught or learned.</p></li>
+  </ul>
+  <h2 class="title">Education</h2>
+  <ul class="timeline">
+    <li><b>Bachelor in Computer Applications &mdash; Generative AI and Technology Management</b><span>2026 &ndash; Expected 2029</span><p>First Year &middot; Jain School of Future Technology, Jain University, Kochi</p></li>
+    <li><b>Diploma</b><span>Previous qualification</span><p>Christian College, Chengannur</p></li>
+  </ul>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section alt reveal">
+  <h2 class="title">Contact</h2>
+  <div class="grid2">
+    <div>
+      <p>Email: <a href="mailto:b.harisankar1705@gmail.com">b.harisankar1705@gmail.com</a></p>
+      <p>Phone: <a href="tel:7306945684">7306945684</a></p>
+      <p>LinkedIn: <a href="https://www.linkedin.com/in/b-harisankar-260280422" target="_blank" rel="noopener">b-harisankar-260280422</a></p>
+      <p>GitHub: <a href="https://github.com/harisankar1705" target="_blank" rel="noopener">harisankar1705</a></p>
+      <p>Location: Kochi, Kerala</p>
+    </div>
+    <form id="form" novalidate>
+      <label class="field-label" for="fname">Name</label>
+      <input id="fname" placeholder="Your name" aria-label="Name"><small></small>
+      <label class="field-label" for="femail">Email</label>
+      <input id="femail" type="email" placeholder="you@example.com" aria-label="Email"><small></small>
+      <label class="field-label" for="fsub">Subject</label>
+      <input id="fsub" placeholder="What is this about?" aria-label="Subject"><small></small>
+      <label class="field-label" for="fmsg">Message</label>
+      <textarea id="fmsg" rows="4" placeholder="Write your message..." aria-label="Message"></textarea><small></small>
+      <button class="btn" type="submit">Send Message</button>
+      <p id="status" class="muted"></p>
+    </form>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>&copy; 2026 B Harisankar &middot; <button id="ownerBtn" class="owner-link" type="button" aria-label="Owner edit mode">Owner</button></footer>
+<div id="ownerBar" class="owner-bar" hidden>
+  <span>Owner Mode</span>
+  <button class="btn" id="saveEdits" type="button">Save</button>
+  <button class="btn ghost" id="resetEdits" type="button">Reset</button>
+  <button class="btn ghost" id="lockOwner" type="button">Lock</button>
+</div>
+<button id="top" aria-label="Back to top">&uarr;</button>
+<div id="modal" class="modal"><div class="card"><h3 id="mTitle"></h3><div class="proof" id="mProof">Click to add certificate image</div><button class="btn" id="mClose">Close</button></div></div>
+<input type="file" id="imgPicker" accept="image/*" hidden>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+<script src="script.js"></script>
+</body>
+</html>

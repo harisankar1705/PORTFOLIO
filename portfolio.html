@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B Harisankar | BCA Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Signature Design System ===== */
+:root{--font-display:'Nostalgics',Georgia,serif;--font-body:'Plus Jakarta Sans',system-ui,sans-serif;--font-mono:'JetBrains Mono',monospace;--bg:#181410;--bg2:#241E18;--frost:#F3EAD8;--slate:#D8CBB8;--acc:#D4AF37;--olive:#6B7B4A;--btn-text:#181410;--border:rgba(212,175,55,.34);--shadow:0 10px 28px rgba(0,0,0,.45)}
+[data-theme=light]{--bg:#F5EFE6;--bg2:#EAE0D0;--frost:#2C2118;--slate:#4A3F35;--acc:#B8860B;--olive:#4F5D35;--btn-text:#FFFFFF;--border:rgba(184,134,11,.34);--shadow:0 10px 28px rgba(44,33,24,.1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--font-body);font-size:1.025rem;line-height:1.7;background:var(--bg);color:var(--slate);transition:background .3s,color .3s}
+p,.intro{max-width:62ch}
+h1,h2,h3{font-family:var(--font-display);color:var(--frost);font-weight:400}
+a{color:var(--frost);text-decoration-color:var(--border);text-underline-offset:4px}
+a:hover{color:var(--acc)}
+.muted,small{color:var(--slate);opacity:.82}
+.type-eyebrow{font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.2em;color:var(--acc)}
+.accent-word{color:var(--acc);font-style:italic}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:.9rem 24px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.logo{font-family:var(--font-display);font-weight:400;font-size:1.4rem;color:var(--frost);text-decoration:none}.logo span{color:var(--acc);font-style:italic}
+nav{display:flex;gap:1.2rem;align-items:center}
+nav a{font-family:var(--font-mono);color:var(--slate);text-decoration:none;font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;transition:color .2s}
+nav a:hover,nav a.active{color:var(--acc)}
+.burger,.icon-btn{background:transparent;border:1px solid var(--border);color:var(--frost);border-radius:4px;padding:.35rem .65rem;cursor:pointer;font-size:1rem}
+.burger{display:none}
+/* hero */
+.hero-stage{position:relative;min-height:145vh;--split:0}
+.hero{position:sticky;top:0;max-width:1000px;margin:0 auto;min-height:100vh;display:flex;align-items:center;justify-content:space-between;gap:2.5rem;padding:96px 24px 56px;overflow:hidden}
+.hero::after{content:"";position:absolute;left:50%;top:12%;bottom:12%;width:1px;background:var(--acc);opacity:calc(var(--split) * .7);transform:scaleY(var(--split));pointer-events:none}
+.hero-text{max-width:600px;position:relative;transform:translate3d(calc(var(--split) * -38vw),0,0);opacity:calc(1 - var(--split) * 1.15);will-change:transform,opacity}
+.photo-wrap{position:relative;width:286px;height:286px;display:grid;place-items:center;flex-shrink:0;transform:translate3d(calc(var(--split) * 38vw),0,0);opacity:calc(1 - var(--split) * 1.15);will-change:transform,opacity}
+.page-emerge{position:relative;z-index:3;background:var(--bg);margin-top:-28vh;box-shadow:0 -24px 60px rgba(0,0,0,.45);transform:scale(calc(.95 + var(--split,1) * .05));transform-origin:center top}
+h1,.type-hero{font-family:var(--font-display);font-size:clamp(2.8rem,6vw,5.2rem);line-height:1.02;letter-spacing:-.025em;color:var(--frost);margin:.5rem 0 1rem}
+.hero h2{font-family:var(--font-body);font-weight:600;color:var(--frost);font-size:1.1rem;min-height:1.8rem;margin-bottom:.4rem}
+.cursor{color:var(--acc);animation:blink 1s infinite}@keyframes blink{50%{opacity:0}}
+.intro{margin:1.1rem 0 1.4rem}
+.btns,.links{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.2rem}
+.links a{font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.15em}
+.btn{display:inline-block;background:var(--acc);color:var(--btn-text);border:1px solid var(--acc);padding:13px 26px;border-radius:4px;font-family:var(--font-body);font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer;transition:opacity .2s,transform .2s}
+.btn:hover{opacity:.9;transform:translateY(-2px);color:var(--btn-text)}
+.btn.ghost{background:transparent;color:var(--frost);border:1px solid var(--border)}
+.btn.ghost:hover{border-color:var(--acc);color:var(--acc)}
+.photo-wrap::before,.photo-wrap::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.photo-wrap::before{inset:0;border:1.5px dashed rgba(212,175,55,.62);animation:photoSpin 18s linear infinite}
+.photo-wrap::after{inset:9px;border:1px solid var(--border);box-shadow:0 0 34px rgba(212,175,55,.2);animation:photoPulse 3.6s ease-in-out infinite}
+.photo-orbit{position:absolute;inset:0;border-radius:50%;pointer-events:none;animation:photoSpin 9s linear infinite reverse}
+.photo-orbit i{position:absolute;top:-4px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+@keyframes photoSpin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes photoPulse{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.03);opacity:1}}
+.photo{position:relative;width:250px;height:250px;z-index:1;border-radius:50%;border:2px solid rgba(212,175,55,.6);background:var(--bg2);display:grid;place-items:center;text-align:center;color:var(--slate);box-shadow:var(--shadow);overflow:hidden;cursor:pointer;transition:transform .3s ease,border-color .3s ease}
+.photo-wrap:hover .photo{transform:scale(1.02);border-color:var(--acc)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-edit{position:absolute;inset:auto 0 0;background:rgba(24,20,16,.84);color:var(--frost);font-family:var(--font-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;padding:.45rem;opacity:0;transition:opacity .2s}
+.photo:hover .photo-edit,.photo:focus-within .photo-edit{opacity:1}
+.float{position:absolute;font-family:var(--font-mono);color:var(--slate);opacity:.12;font-size:1.4rem;animation:fl 7s ease-in-out infinite;pointer-events:none}
+.f1{top:20%;left:6%}.f2{top:72%;left:45%;animation-delay:1s}.f3{top:16%;left:55%;animation-delay:2s}.f4{top:82%;left:10%;animation-delay:3s}
+@keyframes fl{50%{transform:translateY(-18px) rotate(4deg)}}
+/* sections */
+.section{max-width:1000px;margin:0 auto;padding:56px 24px;border-top:1px solid var(--border)}
+.title{font-family:var(--font-display);font-size:2.4rem;line-height:1.1;letter-spacing:-.02em;color:var(--frost);margin-bottom:1.2rem}
+.title.big{font-size:2.4rem}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:1.5rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}
+.card{background:color-mix(in srgb,var(--bg2) 65%,transparent);border:1px solid var(--border);box-shadow:inset 0 1px 0 rgba(212,175,55,.18),var(--shadow);border-radius:6px;padding:28px;transition:border-color .25s,transform .25s}
+.card:hover{transform:translateY(-3px);border-color:var(--acc)}
+.card h3{font-family:var(--font-display);font-size:1.9rem;line-height:1.15;color:var(--frost);margin-bottom:.6rem}
+.card .btn{margin-top:1rem}
+.tag{display:inline-block;font-family:var(--font-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.18em;background:var(--olive);color:#F5EFE6;border:1px solid var(--border);border-radius:4px;padding:.2rem .65rem;margin-bottom:.7rem}
+.sample{display:inline-block;font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.2em;color:var(--acc);margin-bottom:.6rem}
+.proof{position:relative;height:96px;border:1px dashed var(--border);border-radius:6px;display:grid;place-items:center;font-family:var(--font-mono);font-size:.75rem;color:var(--slate);margin:.9rem 0;overflow:hidden;cursor:pointer;transition:border-color .2s}
+.proof:hover{border-color:var(--acc);color:var(--frost)}
+.proof.has-img{height:150px;border-style:solid;border-color:var(--border)}
+.proof img{width:100%;height:100%;object-fit:cover;display:block}
+/* skills */
+.skillgroup{margin-top:1.8rem}.skillgroup h3{font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.2em;color:var(--acc);margin-bottom:.7rem}
+.chip{display:inline-flex;align-items:center;gap:.6rem;background:transparent;border:1px solid var(--border);border-radius:4px;padding:.35rem .55rem .35rem .85rem;margin:.25rem;font-size:.9rem;color:var(--frost)}
+.chip button{display:none;background:none;border:0;color:var(--slate);cursor:pointer;font-size:1.05rem}
+body.owner-mode .chip button{display:inline-block}
+.chip button:hover{color:var(--acc)}
+.owner-skill-form{display:none;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1.6rem;padding:16px;border:1px dashed var(--acc);border-radius:6px}
+body.owner-mode .owner-skill-form{display:flex}
+.owner-skill-form select,.owner-skill-form input{width:auto;flex:1 1 150px;padding:10px 12px;border-radius:4px;border:1px solid var(--border);background:var(--bg2);color:var(--frost);font:inherit}
+.owner-skill-form input[type=number]{flex:0 1 90px}
+.bar{width:48px;height:4px;background:var(--border);border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--olive),var(--acc))}
+/* achievements */
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.filters button{background:transparent;color:var(--slate);border:1px solid var(--border);border-radius:4px;padding:.45rem .95rem;cursor:pointer;font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;transition:background .2s,color .2s,border-color .2s}
+.filters button.on,.filters button:hover{background:var(--acc);color:var(--btn-text);border-color:var(--acc)}
+/* timeline */
+.timeline{list-style:none;border-left:1px solid var(--border);margin:1.5rem 0 3rem 8px;padding-left:1.5rem}
+.timeline li{position:relative;margin-bottom:1.6rem}
+.timeline li::before{content:"";position:absolute;left:-1.82rem;top:.45rem;width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.timeline b{font-family:var(--font-body);font-weight:600;font-size:1.1rem;color:var(--frost)}
+.timeline span{display:block;font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.2em;color:var(--acc);margin:.2rem 0 .3rem}
+/* form */
+form{display:grid;gap:.45rem}
+.field-label{font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.2em;color:var(--acc);margin-top:.4rem}
+input,textarea{width:100%;padding:12px 14px;border-radius:4px;border:1px solid var(--border);background:transparent;color:var(--frost);font:inherit}
+input::placeholder,textarea::placeholder{color:var(--slate);opacity:.55}
+small{color:var(--acc);min-height:1.1em;font-family:var(--font-mono);font-size:.75rem}
+/* misc */
+footer{max-width:1000px;margin:0 auto;text-align:center;padding:40px 24px;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:.75rem;letter-spacing:.15em;color:var(--slate)}
+#top{position:fixed;right:1.2rem;bottom:1.2rem;width:42px;height:42px;border-radius:4px;border:1px solid var(--border);background:var(--bg2);color:var(--frost);font-size:1.1rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+#top.show{opacity:1;pointer-events:auto}
+.modal{position:fixed;inset:0;background:rgba(24,20,16,.82);display:none;place-items:center;z-index:20}
+.modal.open{display:grid}.modal .card{width:min(440px,92%);background:var(--bg2)}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s,transform .65s}.reveal.in{opacity:1;transform:none}
+.owner-link{background:none;border:0;color:var(--slate);opacity:.55;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:2px 6px}
+.owner-link:hover{opacity:1;color:var(--acc)}
+.owner-bar{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;background:var(--bg2);border:1px solid var(--acc);border-radius:6px;padding:.55rem .9rem;box-shadow:var(--shadow)}
+.owner-bar[hidden]{display:none}
+.owner-bar span{font-family:var(--font-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.16em;color:var(--acc);margin-right:.3rem}
+.owner-bar .btn{padding:7px 14px;font-size:.82rem}
+body.owner-mode [data-edit]{outline:1px dashed rgba(212,175,55,.45);outline-offset:4px;border-radius:4px;cursor:text}
+body.owner-mode [data-edit]:focus{outline:2px solid var(--acc);background:rgba(212,175,55,.06)}
+@media(max-width:860px){
+  .burger{display:block}
+  nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:1rem 24px;border-bottom:1px solid var(--border);display:none}
+  nav.open{display:flex}
+  .hero{flex-direction:column-reverse;text-align:left;padding-top:96px}
+  .hero-stage{min-height:130vh}
+  .hero::after{display:none}
+  .page-emerge{margin-top:-18vh}
+  .photo-wrap{width:210px;height:210px}
+  .photo{width:180px;height:180px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}#entry{display:none!important}.hero-stage{min-height:auto}.hero{position:relative}.hero-text,.photo-wrap,.page-emerge{transform:none!important;opacity:1!important}.page-emerge{margin-top:0}.cursor-dot,.cursor-ring{display:none!important}}
+@media(hover:hover)and(pointer:fine){body.has-cursor,body.has-cursor a,body.has-cursor button,body.has-cursor .photo,body.has-cursor .proof{cursor:none}body.has-cursor.owner-mode [data-edit],body.has-cursor input,body.has-cursor textarea,body.has-cursor select{cursor:text}}
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;z-index:200;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .2s ease}
+.cursor-dot{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;background:var(--acc);box-shadow:0 0 10px rgba(212,175,55,.9);transition:opacity .2s ease,transform .15s ease}
+.cursor-ring{width:44px;height:44px;margin:-22px 0 0 -22px;border:1.5px solid rgba(212,175,55,.75);box-shadow:inset 0 0 12px rgba(212,175,55,.12);transition:opacity .2s ease,width .2s ease,height .2s ease,margin .2s ease,transform .22s ease,border-color .2s ease,background .2s ease}
+.cursor-ring::before,.cursor-ring::after{content:"";position:absolute;pointer-events:none}
+.cursor-ring::before{left:-8px;right:-8px;top:50%;height:1px;margin-top:-.5px;background:linear-gradient(90deg,var(--acc) 32%,transparent 32%,transparent 68%,var(--acc) 68%)}
+.cursor-ring::after{top:-8px;bottom:-8px;left:50%;width:1px;margin-left:-.5px;background:linear-gradient(180deg,var(--acc) 32%,transparent 32%,transparent 68%,var(--acc) 68%)}
+body.cursor-visible .cursor-dot,body.cursor-visible .cursor-ring{opacity:1}
+body.cursor-hover .cursor-ring{width:54px;height:54px;margin:-27px 0 0 -27px;border-color:var(--acc);background:rgba(212,175,55,.08);transform:rotate(45deg)}
+body.cursor-hover .cursor-dot{transform:scale(1.5)}
+body.cursor-down .cursor-ring{width:30px;height:30px;margin:-15px 0 0 -15px;border-color:var(--olive);background:rgba(107,123,74,.25)}
+body.cursor-orbit .cursor-ring{width:22px;height:22px;margin:-11px 0 0 -11px;border-color:var(--acc);background:radial-gradient(circle,var(--acc) 35%,rgba(107,123,74,.55) 100%);box-shadow:0 0 20px rgba(212,175,55,.85);transform:none}
+body.cursor-orbit .cursor-ring::before,body.cursor-orbit .cursor-ring::after{opacity:0}
+@media(hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none!important}}
+#entry{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;text-align:center;padding:24px;transition:transform .85s cubic-bezier(.77,0,.175,1),opacity .6s ease}
+#entry.done{transform:translateY(-100%);opacity:0;pointer-events:none}
+.entry-inner{display:grid;place-items:center;gap:1rem}
+.sphere{position:relative;width:160px;height:160px;display:grid;place-items:center;perspective:700px;transform-style:preserve-3d;animation:floatAtom 12s linear infinite}
+.sphere-core{width:20px;height:20px;border-radius:50%;background:var(--acc);box-shadow:0 0 28px rgba(212,175,55,.75);animation:pulseCore 1.8s ease-in-out infinite}
+.ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(212,175,55,.62);box-shadow:inset 0 0 18px rgba(212,175,55,.1);transform-style:preserve-3d}
+.ring::before{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+.ring.r1{animation:atomOrbit1 3.4s linear infinite}
+.ring.r2{border-color:rgba(107,123,74,.65);animation:atomOrbit2 4.2s linear infinite}
+.ring.r3{animation:atomOrbit3 5s linear infinite}
+@keyframes floatAtom{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes atomOrbit1{0%{transform:rotateZ(0deg) rotateX(68deg) rotate(0deg)}100%{transform:rotateZ(0deg) rotateX(68deg) rotate(360deg)}}
+@keyframes atomOrbit2{0%{transform:rotateZ(60deg) rotateX(68deg) rotate(0deg)}100%{transform:rotateZ(60deg) rotateX(68deg) rotate(360deg)}}
+@keyframes atomOrbit3{0%{transform:rotateZ(120deg) rotateX(68deg) rotate(0deg)}100%{transform:rotateZ(120deg) rotateX(68deg) rotate(360deg)}}
+@keyframes pulseCore{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.entry-title{font-family:var(--font-display);font-size:clamp(2rem,4.5vw,3.2rem);color:var(--frost);letter-spacing:-.02em}
+.entry-bar{width:min(240px,70vw);height:2px;background:var(--border);overflow:hidden;border-radius:2px}
+.entry-bar i{display:block;height:100%;width:0%;background:var(--acc);transition:width 30s linear}
+#entry.go .entry-bar i{width:100%}
+.entry-hint{font-family:var(--font-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.18em;color:var(--slate);opacity:.7}
+</style>
+</head>
+<body>
+<!-- DYNAMIC ENTRY SCREEN -->
+<div id="entry" aria-label="Portfolio intro screen">
+  <div class="entry-inner">
+    <div class="sphere" aria-hidden="true">
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <div class="ring r3"></div>
+      <div class="sphere-core"></div>
+    </div>
+    <p class="type-eyebrow">Portfolio // 2026</p>
+    <div class="entry-title">B <span class="accent-word">Harisankar</span></div>
+    <div class="entry-bar"><i></i></div>
+    <p class="entry-hint">Scroll or click to enter</p>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<header class="nav">
+  <a href="#home" class="logo">Hari<span>.dev</span></a>
+  <button class="burger" id="burger" aria-label="Open menu">&#9776;</button>
+  <nav id="menu">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
+    <a href="#achievements">Achievements</a><a href="#projects">Projects</a>
+    <a href="#certifications">Certifications</a><a href="#activities">Activities</a>
+    <a href="#contact">Contact</a>
+    <button id="theme" class="icon-btn" aria-label="Toggle theme">&#9788;</button>
+  </nav>
+</header>
+
+<main>
+<!-- HERO -->
+<div class="hero-stage" id="heroStage">
+<section id="home" class="hero">
+  <div class="float f1">&lt;/&gt;</div><div class="float f2">{ }</div><div class="float f3">01</div><div class="float f4">print()</div>
+  <div class="hero-text">
+    <p class="type-eyebrow">Hello, I'm</p>
+    <h1 class="type-hero">B <span class="accent-word">Harisankar</span></h1>
+    <h2><span id="typed"></span><span class="cursor">|</span></h2>
+    <p class="muted">BCA in Generative AI &amp; Technology Management (1st Year) &middot; Jain University, Kochi</p>
+    <p class="intro">An enthusiastic BCA student passionate about programming, technology, problem-solving, and building creative digital solutions. Currently exploring the world of computer science and developing practical skills through projects and continuous learning.</p>
+    <div class="btns">
+      <a class="btn" href="#projects">View My Projects</a>
+      <a class="btn ghost" href="resume.pdf" download>Download Resume</a>
+    </div>
+    <div class="links"><a href="https://github.com/harisankar1705" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/b-harisankar-260280422" target="_blank" rel="noopener">LinkedIn</a></div>
+  </div>
+  <div class="photo-wrap">
+    <div class="photo-orbit" aria-hidden="true"><i></i></div>
+    <div class="photo" id="photoBox" role="button" tabindex="0" aria-label="Change profile photo"><img id="profileImg" src="profile.jpg" alt="B Harisankar"><span class="photo-edit">Change photo</span></div>
+  </div>
+</section>
+</div>
+
+<div class="page-emerge" id="pageEmerge">
+<!-- ABOUT -->
+<section id="about" class="section reveal">
+  <h2 class="title">About Me</h2>
+  <div class="grid3">
+    <article class="card"><h3>Education</h3><p>First-year student pursuing Bachelor in Computer Applications &mdash; Generative AI and Technology Management at Jain University, Kochi.</p></article>
+    <article class="card"><h3>Why BCA</h3><p>I took BCA because I wanted to build a strong foundation in computer applications and turn my interest in technology into a career. BCA gave me hands-on exposure to programming, databases, and software development early on, so I could start building real skills and projects, and it prepares me well for roles in IT or for further studies like MCA.</p></article>
+    <article class="card"><h3>Interests</h3><p>Programming, Generative AI, and building things that solve real problems.</p></article>
+    <article class="card"><h3>Learning Goals</h3><p>Strengthen fundamentals, build projects, and learn Git and databases.</p></article>
+    <article class="card"><h3>Career Aspirations</h3><p>Land internships, grow as a developer, and build my own brand through innovation.</p></article>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section alt reveal">
+  <h2 class="title">Technical Skills</h2>
+  <p class="muted">Core languages, web technologies, CS fundamentals, and tools.</p>
+  <div id="skillBox"></div>
+  <div id="ownerSkillForm" class="owner-skill-form">
+    <select id="skillCat" aria-label="Skill category">
+      <option value="Programming Languages">Programming Languages</option>
+      <option value="Web Development">Web Development</option>
+      <option value="CS Fundamentals">CS Fundamentals</option>
+      <option value="Tools & Platforms">Tools &amp; Platforms</option>
+    </select>
+    <input id="skillName" placeholder="Language or skill (e.g. C++)" aria-label="Language or skill name">
+    <input id="skillLevel" type="number" min="1" max="100" value="50" placeholder="%" aria-label="Skill level percentage">
+    <button class="btn" id="addSkillBtn" type="button">Add</button>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS (most important) -->
+<section id="achievements" class="section ach reveal">
+  <h2 class="title big">Achievements</h2>
+  <p class="muted">Sample placeholders only. Replace each with a genuine achievement in script.js.</p>
+  <div class="filters" id="filters"></div>
+  <div class="grid3" id="achGrid"></div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section reveal">
+  <h2 class="title">Projects</h2>
+  <div class="grid3" id="projGrid"></div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="section alt reveal">
+  <h2 class="title">Certifications</h2>
+  <div class="grid3" id="certGrid"></div>
+</section>
+
+<!-- ACTIVITIES + EDUCATION -->
+<section id="activities" class="section reveal">
+  <h2 class="title">Workshops &amp; Activities</h2>
+  <ul class="timeline">
+    <li><b>Sample: College workshop</b><span>Add date</span><p>Describe what you learned.</p></li>
+    <li><b>Sample: Hackathon</b><span>Add date</span><p>Describe your role and team.</p></li>
+    <li><b>Sample: Tech fest / seminar</b><span>Add date</span><p>Describe your participation.</p></li>
+    <li><b>Sample: Peer-learning session</b><span>Add date</span><p>Describe what you taught or learned.</p></li>
+  </ul>
+  <h2 class="title">Education</h2>
+  <ul class="timeline">
+    <li><b>Bachelor in Computer Applications &mdash; Generative AI and Technology Management</b><span>2026 &ndash; Expected 2029</span><p>First Year &middot; Jain School of Future Technology, Jain University, Kochi</p></li>
+    <li><b>Diploma</b><span>Previous qualification</span><p>Christian College, Chengannur</p></li>
+  </ul>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section alt reveal">
+  <h2 class="title">Contact</h2>
+  <div class="grid2">
+    <div>
+      <p>Email: <a href="mailto:b.harisankar1705@gmail.com">b.harisankar1705@gmail.com</a></p>
+      <p>Phone: <a href="tel:7306945684">7306945684</a></p>
+      <p>LinkedIn: <a href="https://www.linkedin.com/in/b-harisankar-260280422" target="_blank" rel="noopener">b-harisankar-260280422</a></p>
+      <p>GitHub: <a href="https://github.com/harisankar1705" target="_blank" rel="noopener">harisankar1705</a></p>
+      <p>Location: Kochi, Kerala</p>
+    </div>
+    <form id="form" novalidate>
+      <label class="field-label" for="fname">Name</label>
+      <input id="fname" placeholder="Your name" aria-label="Name"><small></small>
+      <label class="field-label" for="femail">Email</label>
+      <input id="femail" type="email" placeholder="you@example.com" aria-label="Email"><small></small>
+      <label class="field-label" for="fsub">Subject</label>
+      <input id="fsub" placeholder="What is this about?" aria-label="Subject"><small></small>
+      <label class="field-label" for="fmsg">Message</label>
+      <textarea id="fmsg" rows="4" placeholder="Write your message..." aria-label="Message"></textarea><small></small>
+      <button class="btn" type="submit">Send Message</button>
+      <p id="status" class="muted"></p>
+    </form>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>&copy; 2026 B Harisankar &middot; <button id="ownerBtn" class="owner-link" type="button" aria-label="Owner edit mode">Owner</button></footer>
+<div id="ownerBar" class="owner-bar" hidden>
+  <span>Owner Mode</span>
+  <button class="btn" id="saveEdits" type="button">Save</button>
+  <button class="btn ghost" id="resetEdits" type="button">Reset</button>
+  <button class="btn ghost" id="lockOwner" type="button">Lock</button>
+</div>
+<button id="top" aria-label="Back to top">&uarr;</button>
+<div id="modal" class="modal"><div class="card"><h3 id="mTitle"></h3><div class="proof" id="mProof">Click to add certificate image</div><button class="btn" id="mClose">Close</button></div></div>
+<input type="file" id="imgPicker" accept="image/*" hidden>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+<script>
+/* ===== YOUR DATA: edit these lists to customise the site ===== */
+// Skills: name + level (1-100). Remove any you haven't learned.
+const skills = {
+  "Programming Languages": [["C",40],["Python",50],["Java",30],["JavaScript",40]],
+  "Web Development": [["HTML",70],["CSS",60],["JavaScript",40]],
+  "CS Fundamentals": [["Data Structures & Algorithms",25],["OOP",30],["DBMS",25],["Computer Networks",20],["Operating Systems",20]],
+  "Tools & Platforms": [["Git & GitHub",40],["VS Code",70],["MySQL",25],["Linux basics",30]]
+};
+// Achievements: category, title, description, date. Replace the SAMPLE ones with real ones.
+const achievements = [
+  ["Academic","SAMPLE: Subject topper","Replace with a real academic award.","2026-27"],
+  ["Programming","SAMPLE: HackerRank problems solved","Write how many you solved.","2026"],
+  ["Projects","SAMPLE: Portfolio website","Built with HTML, CSS and JavaScript.","2026"],
+  ["Technical Events","SAMPLE: Hackathon participation","Describe your team and project.","2026"],
+  ["Learning","SAMPLE: Online course completed","Name the course (e.g. NPTEL).","2026"],
+  ["Leadership","SAMPLE: Peer-learning session","Describe what you taught.","2026"]
+];
+// Projects: title, description, tech, github link, demo link
+const projects = [
+  ["Personal Portfolio Website","This website.","HTML, CSS, JavaScript","#","#"],
+  ["Simple Calculator","Basic arithmetic calculator.","HTML, CSS, JavaScript","#","#"],
+  ["Student Record Manager","Add, search and delete student records.","Python","#","#"],
+  ["To-Do List App","Add and complete daily tasks.","JavaScript","#","#"],
+  ["Library Management System","Track books and members.","Python, MySQL","#","#"],
+  ["Number Guessing Game","Guess the secret number.","Python","#","#"],
+  ["Tic-Tac-Toe","Two-player browser game.","HTML, CSS, JavaScript","#","#"]
+];
+// Certificates: title, organisation, date
+const certs = [
+  ["SAMPLE: Programming certificate","Organisation","Date"],
+  ["SAMPLE: Python certificate","Organisation","Date"],
+  ["SAMPLE: Web development certificate","Organisation","Date"],
+  ["SAMPLE: Database certificate","Organisation","Date"],
+  ["SAMPLE: Workshop certificate","Organisation","Date"],
+  ["SAMPLE: Online course completion","Organisation","Date"]
+];
+
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---- Dynamic sphere entry screen ---- */
+const entry = $("#entry");
+if (entry) {
+  const closeEntry = () => entry.classList.add("done");
+  requestAnimationFrame(() => entry.classList.add("go"));
+  const entryTimer = setTimeout(closeEntry, 30000);
+  const skipEntry = () => { clearTimeout(entryTimer); closeEntry(); };
+  entry.addEventListener("click", skipEntry);
+  addEventListener("wheel", skipEntry, { once: true, passive: true });
+  addEventListener("touchstart", skipEntry, { once: true, passive: true });
+  addEventListener("keydown", e => {
+    if (["Enter", " ", "Escape", "ArrowDown"].includes(e.key)) skipEntry();
+  }, { once: true });
+}
+
+/* ---- Skills (Owner-only add/delete + persistence) ---- */
+const SKILL_KEY = "portfolio_skills";
+try {
+  const savedSkills = JSON.parse(localStorage.getItem(SKILL_KEY) || "null");
+  if (savedSkills && typeof savedSkills === "object") Object.assign(skills, savedSkills);
+} catch {}
+
+function saveSkills() {
+  try { localStorage.setItem(SKILL_KEY, JSON.stringify(skills)); } catch {}
+}
+
+function drawSkills(){
+  $("#skillBox").innerHTML = Object.entries(skills).map(([g,list]) =>
+    `<div class="skillgroup"><h3>${g}</h3>` + list.map((s,i) =>
+      `<span class="chip">${esc(s[0])}<span class="bar"><i style="width:${s[1]}%"></i></span><button data-g="${esc(g)}" data-i="${i}" aria-label="Remove ${esc(s[0])}">&times;</button></span>`).join("") + `</div>`).join("");
+}
+$("#skillBox").addEventListener("click", e => {
+  if(!document.body.classList.contains("owner-mode")) return;
+  if(e.target.dataset.g){
+    skills[e.target.dataset.g].splice(e.target.dataset.i, 1);
+    saveSkills();
+    drawSkills();
+  }
+});
+$("#addSkillBtn").addEventListener("click", () => {
+  if(!document.body.classList.contains("owner-mode")) return;
+  const cat = $("#skillCat").value;
+  const name = $("#skillName").value.trim();
+  const lvl = Math.min(100, Math.max(1, parseInt($("#skillLevel").value, 10) || 50));
+  if(!name) return;
+  if(!skills[cat]) skills[cat] = [];
+  skills[cat].push([name, lvl]);
+  $("#skillName").value = "";
+  saveSkills();
+  drawSkills();
+});
+
+/* ---- Image upload & persistence ---- */
+const IMG_KEY = "portfolio_imgs";
+let savedImgs = {};
+try { savedImgs = JSON.parse(localStorage.getItem(IMG_KEY) || "{}"); } catch {}
+let activeSlot = null;
+
+function applySavedImages(){
+  if(savedImgs.profile) $("#profileImg").src = savedImgs.profile;
+  document.querySelectorAll(".proof[data-img]").forEach(el => {
+    const src = savedImgs[el.dataset.img];
+    if(src){
+      el.classList.add("has-img");
+      el.innerHTML = `<img src="${src}" alt="Uploaded preview">`;
+    }
+  });
+}
+
+function openImgPicker(slot){
+  activeSlot = slot;
+  $("#imgPicker").value = "";
+  $("#imgPicker").click();
+}
+
+$("#imgPicker").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if(!file || !activeSlot) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    savedImgs[activeSlot] = reader.result;
+    try { localStorage.setItem(IMG_KEY, JSON.stringify(savedImgs)); } catch {}
+    applySavedImages();
+  };
+  reader.readAsDataURL(file);
+});
+
+$("#photoBox").addEventListener("click", () => openImgPicker("profile"));
+$("#photoBox").addEventListener("keydown", e => {
+  if(e.key==="Enter" || e.key===" "){ e.preventDefault(); openImgPicker("profile"); }
+});
+document.addEventListener("click", e => {
+  const proof = e.target.closest(".proof[data-img]");
+  if(proof) openImgPicker(proof.dataset.img);
+});
+
+/* ---- Achievements with category filter ---- */
+const cats = ["All",...new Set(achievements.map(a => a[0]))];
+$("#filters").innerHTML = cats.map((c,i) => `<button class="${i?"":"on"}">${c}</button>`).join("");
+function drawAch(cat){
+  $("#achGrid").innerHTML = achievements.map((a,i) => [a,i]).filter(([a]) => cat==="All" || a[0]===cat).map(([a,i]) =>
+    `<article class="card"><span class="tag">${a[0]}</span><h3>${esc(a[1])}</h3><p>${esc(a[2])}</p><div class="proof" data-img="ach-${i}">Click to add/change proof image</div><p class="sample">${a[3]} &middot; <a href="#">Link</a></p></article>`).join("");
+  applySavedImages();
+}
+$("#filters").addEventListener("click", e => {
+  if(e.target.tagName!=="BUTTON") return;
+  document.querySelectorAll("#filters button").forEach(b => b.classList.remove("on"));
+  e.target.classList.add("on"); drawAch(e.target.textContent);
+});
+
+/* ---- Projects and certificates ---- */
+$("#projGrid").innerHTML = projects.map((p,i) =>
+  `<article class="card"><div class="proof" data-img="proj-${i}">Click to add/change preview image</div><h3>${p[0]}</h3><p>${p[1]}</p><p class="sample">${p[2]}</p><div class="btns"><a class="btn ghost" href="${p[3]}">GitHub</a><a class="btn" href="${p[4]}">Live Demo</a></div></article>`).join("");
+$("#certGrid").innerHTML = certs.map((c,i) =>
+  `<article class="card"><h3>${c[0]}</h3><p class="muted">${c[1]} &middot; ${c[2]}</p><button class="btn ghost" data-c="${i}">View Certificate</button></article>`).join("");
+$("#certGrid").addEventListener("click", e => {
+  if(e.target.dataset.c){
+    const idx = e.target.dataset.c;
+    $("#mTitle").textContent = certs[idx][0];
+    const mp = $("#mProof");
+    mp.dataset.img = `cert-${idx}`;
+    mp.classList.remove("has-img");
+    mp.textContent = "Click to add/change certificate image";
+    applySavedImages();
+    $("#modal").classList.add("open");
+  }
+});
+$("#mClose").onclick = () => $("#modal").classList.remove("open");
+$("#modal").onclick = e => { if(e.target.id==="modal") e.target.classList.remove("open"); };
+
+drawSkills(); drawAch("All"); applySavedImages();
+
+/* ---- Hamburger menu ---- */
+$("#burger").onclick = () => $("#menu").classList.toggle("open");
+$("#menu").onclick = e => { if(e.target.tagName==="A") $("#menu").classList.remove("open"); };
+
+/* ---- Dark / light toggle ---- */
+$("#theme").onclick = () => {
+  const root = document.documentElement;
+  root.dataset.theme = root.dataset.theme==="light" ? "dark" : "light";
+};
+
+/* ---- Scroll reveal + active nav link ---- */
+const reveal = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), {threshold:.1});
+document.querySelectorAll(".reveal").forEach(s => reveal.observe(s));
+const links = document.querySelectorAll("nav a");
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if(e.isIntersecting) links.forEach(a => a.classList.toggle("active", a.getAttribute("href")==="#"+e.target.id));
+}), {rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("section[id]").forEach(s => spy.observe(s));
+
+/* ---- Typing animation ---- */
+const words = ["Aspiring Developer","Generative AI Learner","Problem Solver"];
+let w=0, c=0, del=false;
+function type(){
+  const word = words[w];
+  $("#typed").textContent = word.slice(0, del ? c-- : c++);
+  if(!del && c>word.length){ del=true; return setTimeout(type,1200); }
+  if(del && c<0){ del=false; w=(w+1)%words.length; c=0; }
+  setTimeout(type, del?40:90);
+}
+type();
+
+/* ---- Back to top & split-hero scroll ---- */
+const heroStage = $("#heroStage");
+const pageEmerge = $("#pageEmerge");
+function updateSplit() {
+  if (!heroStage || !pageEmerge) return;
+  const max = Math.max(1, heroStage.offsetHeight - innerHeight * 0.75);
+  const split = Math.min(1, Math.max(0, scrollY / max));
+  heroStage.style.setProperty("--split", split.toFixed(4));
+  pageEmerge.style.setProperty("--split", split.toFixed(4));
+}
+addEventListener("scroll", () => {
+  $("#top").classList.toggle("show", scrollY > 500);
+  updateSplit();
+}, { passive: true });
+addEventListener("resize", updateSplit, { passive: true });
+updateSplit();
+$("#top").onclick = () => scrollTo({top:0,behavior:"smooth"});
+
+/* ---- Form validation & mailto send ---- */
+$("#form").addEventListener("submit", e => {
+  e.preventDefault();
+  const rules = [["#fname",v=>v.trim().length>1,"Enter your name."],
+    ["#femail",v=>/^\S+@\S+\.\S+$/.test(v),"Enter a valid email."],
+    ["#fsub",v=>v.trim().length>2,"Enter a subject."],
+    ["#fmsg",v=>v.trim().length>9,"Message needs 10+ characters."]];
+  let ok = true;
+  rules.forEach(([id,test,msg]) => {
+    const f = $(id), good = test(f.value);
+    f.nextElementSibling.textContent = good ? "" : msg; ok = ok && good;
+  });
+  if (!ok) {
+    $("#status").textContent = "";
+    return;
+  }
+  const name = $("#fname").value.trim();
+  const email = $("#femail").value.trim();
+  const subject = $("#fsub").value.trim();
+  const message = $("#fmsg").value.trim();
+  const body = `From: ${name} (${email})\n\n${message}`;
+  const mailtoUrl = `mailto:b.harisankar1705@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href = mailtoUrl;
+  $("#status").textContent = "Opening your email client to send your message to b.harisankar1705@gmail.com...";
+});
+
+/* ---- Owner-only rewrite mode (PIN gated) ---- */
+const OWNER_PIN = "1705";
+const EDIT_KEY = "portfolio_edits";
+const editNodes = document.querySelectorAll(
+  "#home .type-eyebrow, #home .hero-text > .muted, #home .intro, #about .card h3, #about .card p, #activities .timeline b, #activities .timeline span, #activities .timeline p"
+);
+let savedEdits = {};
+try { savedEdits = JSON.parse(localStorage.getItem(EDIT_KEY) || "{}"); } catch {}
+
+editNodes.forEach((el, i) => {
+  const key = "e" + i;
+  el.dataset.edit = key;
+  if (savedEdits[key] !== undefined) el.textContent = savedEdits[key];
+});
+
+function setOwnerMode(on) {
+  document.body.classList.toggle("owner-mode", on);
+  $("#ownerBar").hidden = !on;
+  editNodes.forEach(el => { el.contentEditable = on ? "true" : "false"; });
+}
+
+function unlockOwner() {
+  if (document.body.classList.contains("owner-mode")) return;
+  const pin = prompt("Enter Owner PIN to edit/rewrite:");
+  if (pin === null) return;
+  if (pin === OWNER_PIN) {
+    setOwnerMode(true);
+  } else {
+    alert("Incorrect PIN.");
+  }
+}
+
+$("#ownerBtn").addEventListener("click", unlockOwner);
+addEventListener("keydown", e => {
+  if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "e") {
+    e.preventDefault();
+    unlockOwner();
+  }
+});
+
+$("#saveEdits").addEventListener("click", () => {
+  const data = {};
+  editNodes.forEach(el => { data[el.dataset.edit] = el.textContent; });
+  try { localStorage.setItem(EDIT_KEY, JSON.stringify(data)); } catch {}
+  const btn = $("#saveEdits");
+  btn.textContent = "Saved!";
+  setTimeout(() => { btn.textContent = "Save"; }, 1400);
+});
+
+$("#resetEdits").addEventListener("click", () => {
+  if (!confirm("Reset all rewritten text and skills back to original?")) return;
+  localStorage.removeItem(EDIT_KEY);
+  localStorage.removeItem(SKILL_KEY);
+  location.reload();
+});
+
+$("#lockOwner").addEventListener("click", () => setOwnerMode(false));
+
+/* ---- Dynamic custom cursor ---- */
+const cDot = $("#cursorDot"), cRing = $("#cursorRing");
+if (cDot && cRing && matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.body.classList.add("has-cursor");
+  let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+  let inOrbit = false, orbitAngle = 0, lastT = performance.now();
+  const photoWrap = $(".photo-wrap");
+  const interactiveSel = "a, button, .photo, .proof, input, textarea, select, .card";
+
+  addEventListener("mousemove", e => {
+    mx = e.clientX; my = e.clientY;
+    document.body.classList.add("cursor-visible");
+    cDot.style.left = mx + "px";
+    cDot.style.top = my + "px";
+    document.body.classList.toggle("cursor-hover", Boolean(e.target.closest(interactiveSel)));
+  }, { passive: true });
+
+  addEventListener("mousedown", () => document.body.classList.add("cursor-down"));
+  addEventListener("mouseup", () => document.body.classList.remove("cursor-down"));
+  document.addEventListener("mouseleave", () => document.body.classList.remove("cursor-visible"));
+
+  (function loopCursor(now) {
+    const dt = Math.min(0.05, (now - lastT) / 1000);
+    lastT = now;
+    let tx = mx, ty = my;
+    if (photoWrap) {
+      const r = photoWrap.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const orbitR = r.width / 2;
+      const dist = Math.hypot(mx - cx, my - cy);
+      if (dist <= orbitR + 24) {
+        if (!inOrbit) {
+          inOrbit = true;
+          orbitAngle = Math.atan2(my - cy, mx - cx);
+          document.body.classList.add("cursor-orbit");
+        }
+        orbitAngle -= (Math.PI * 2 / 9) * dt;
+        tx = cx + Math.cos(orbitAngle) * orbitR;
+        ty = cy + Math.sin(orbitAngle) * orbitR;
+      } else if (inOrbit) {
+        inOrbit = false;
+        document.body.classList.remove("cursor-orbit");
+      }
+    }
+    rx += (tx - rx) * 0.14;
+    ry += (ty - ry) * 0.14;
+    cRing.style.left = rx + "px";
+    cRing.style.top = ry + "px";
+    requestAnimationFrame(loopCursor);
+  })(performance.now());
+}
+
+</script>
+</body>
+</html>
