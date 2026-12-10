@@ -33,10 +33,10 @@ nav a:hover,nav a.active{color:var(--acc)}
 /* hero */
 .hero-stage{position:relative;min-height:145vh;--split:0}
 .hero{position:sticky;top:0;max-width:1000px;margin:0 auto;min-height:100vh;display:flex;align-items:center;justify-content:space-between;gap:2.5rem;padding:96px 24px 56px;overflow:hidden}
-.hero::after{content:"";position:absolute;left:50%;top:12%;bottom:12%;width:1px;background:var(--acc);opacity:calc(var(--split) * .7);transform:scaleY(var(--split));pointer-events:none}
-.hero-text{max-width:600px;position:relative;transform:translate3d(calc(var(--split) * -38vw),0,0);opacity:calc(1 - var(--split) * 1.15);will-change:transform,opacity}
-.photo-wrap{position:relative;width:286px;height:286px;display:grid;place-items:center;flex-shrink:0;transform:translate3d(calc(var(--split) * 38vw),0,0);opacity:calc(1 - var(--split) * 1.15);will-change:transform,opacity}
-.page-emerge{position:relative;z-index:3;background:var(--bg);margin-top:-28vh;box-shadow:0 -24px 60px rgba(0,0,0,.45);transform:scale(calc(.95 + var(--split,1) * .05));transform-origin:center top}
+.hero::after{content:"";position:absolute;left:50%;top:10%;bottom:10%;width:2px;background:linear-gradient(180deg,transparent,var(--acc),transparent);box-shadow:0 0 22px rgba(212,175,55,.55);opacity:calc(var(--split) * .9);transform:scaleY(var(--split));pointer-events:none}
+.hero-text{max-width:600px;position:relative;transform:translate3d(calc(var(--split) * -38vw),calc(var(--split) * -24px),0) scale(calc(1 - var(--split) * .08));opacity:calc(1 - var(--split) * 1.15);will-change:transform,opacity}
+.photo-wrap{position:relative;width:286px;height:286px;display:grid;place-items:center;flex-shrink:0;transform:translate3d(calc(var(--split) * 38vw),calc(var(--split) * -24px),0) scale(calc(1 - var(--split) * .08));opacity:calc(1 - var(--split) * 1.15);will-change:transform,opacity}
+.page-emerge{position:relative;z-index:3;background:var(--bg);margin-top:-28vh;border-top:1px solid var(--acc);box-shadow:0 -28px 70px rgba(0,0,0,.55),0 -4px 24px rgba(212,175,55,.14);transform:scale(calc(.94 + var(--split,1) * .06)) translateY(calc((1 - var(--split,1)) * 28px));transform-origin:center top}
 h1,.type-hero{font-family:var(--font-display);font-size:clamp(2.8rem,6vw,5.2rem);line-height:1.02;letter-spacing:-.025em;color:var(--frost);margin:.5rem 0 1rem}
 .hero h2{font-family:var(--font-body);font-weight:600;color:var(--frost);font-size:1.1rem;min-height:1.8rem;margin-bottom:.4rem}
 .cursor{color:var(--acc);animation:blink 1s infinite}@keyframes blink{50%{opacity:0}}
@@ -111,7 +111,17 @@ footer{max-width:1000px;margin:0 auto;text-align:center;padding:40px 24px;border
 #top.show{opacity:1;pointer-events:auto}
 .modal{position:fixed;inset:0;background:rgba(24,20,16,.82);display:none;place-items:center;z-index:20}
 .modal.open{display:grid}.modal .card{width:min(440px,92%);background:var(--bg2)}
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s,transform .65s}.reveal.in{opacity:1;transform:none}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1)}.reveal.in{opacity:1;transform:none}
+.reveal .card,.reveal .skillgroup,.reveal .timeline li{opacity:0;transform:translateY(24px) scale(.97);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1),border-color .25s}
+.reveal.in .card,.reveal.in .skillgroup,.reveal.in .timeline li{opacity:1;transform:none}
+.reveal.in .card:nth-child(1),.reveal.in .skillgroup:nth-child(1),.reveal.in .timeline li:nth-child(1){transition-delay:.05s}
+.reveal.in .card:nth-child(2),.reveal.in .skillgroup:nth-child(2),.reveal.in .timeline li:nth-child(2){transition-delay:.12s}
+.reveal.in .card:nth-child(3),.reveal.in .skillgroup:nth-child(3),.reveal.in .timeline li:nth-child(3){transition-delay:.19s}
+.reveal.in .card:nth-child(4),.reveal.in .skillgroup:nth-child(4),.reveal.in .timeline li:nth-child(4){transition-delay:.26s}
+.reveal.in .card:nth-child(5),.reveal.in .card:nth-child(6),.reveal.in .card:nth-child(7){transition-delay:.33s}
+#skills .bar i{transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.22,1,.36,1) .25s}
+#skills.in .bar i{transform:scaleX(1)}
+.scroll-progress{position:fixed;top:0;left:0;height:2px;width:0%;z-index:30;background:linear-gradient(90deg,var(--olive),var(--acc));box-shadow:0 0 10px rgba(212,175,55,.6);pointer-events:none}
 .owner-link{background:none;border:0;color:var(--slate);opacity:.55;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:2px 6px}
 .owner-link:hover{opacity:1;color:var(--acc)}
 .owner-bar{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;background:var(--bg2);border:1px solid var(--acc);border-radius:6px;padding:.55rem .9rem;box-shadow:var(--shadow)}
@@ -186,6 +196,7 @@ body.cursor-orbit .cursor-ring::before,body.cursor-orbit .cursor-ring::after{opa
 </div>
 
 <!-- NAVIGATION -->
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 <header class="nav">
   <a href="#home" class="logo">Hari<span>.dev</span></a>
   <button class="burger" id="burger" aria-label="Open menu">&#9776;</button>
@@ -533,10 +544,15 @@ function type(){
 }
 type();
 
-/* ---- Back to top & split-hero scroll ---- */
+/* ---- Back to top, scroll progress & split-hero scroll ---- */
 const heroStage = $("#heroStage");
 const pageEmerge = $("#pageEmerge");
+const scrollProgress = $("#scrollProgress");
 function updateSplit() {
+  if (scrollProgress) {
+    const docH = document.documentElement.scrollHeight - innerHeight;
+    scrollProgress.style.width = (docH > 0 ? Math.min(100, Math.max(0, (scrollY / docH) * 100)) : 0).toFixed(2) + "%";
+  }
   if (!heroStage || !pageEmerge) return;
   const max = Math.max(1, heroStage.offsetHeight - innerHeight * 0.75);
   const split = Math.min(1, Math.max(0, scrollY / max));

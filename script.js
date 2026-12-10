@@ -201,10 +201,15 @@ function type(){
 }
 type();
 
-/* ---- Back to top & split-hero scroll ---- */
+/* ---- Back to top, scroll progress & split-hero scroll ---- */
 const heroStage = $("#heroStage");
 const pageEmerge = $("#pageEmerge");
+const scrollProgress = $("#scrollProgress");
 function updateSplit() {
+  if (scrollProgress) {
+    const docH = document.documentElement.scrollHeight - innerHeight;
+    scrollProgress.style.width = (docH > 0 ? Math.min(100, Math.max(0, (scrollY / docH) * 100)) : 0).toFixed(2) + "%";
+  }
   if (!heroStage || !pageEmerge) return;
   const max = Math.max(1, heroStage.offsetHeight - innerHeight * 0.75);
   const split = Math.min(1, Math.max(0, scrollY / max));
