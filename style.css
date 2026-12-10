@@ -201,9 +201,10 @@ h1, .type-hero {
   background: var(--bg2);
   display: grid; place-items: center; text-align: center;
   color: var(--slate); box-shadow: var(--shadow);
-  overflow: hidden; cursor: pointer;
+  overflow: hidden; cursor: default;
   transition: transform .3s ease, border-color .3s ease;
 }
+body.owner-mode .photo { cursor: pointer; }
 .photo-wrap:hover .photo { transform: scale(1.02); border-color: var(--acc); }
 .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .photo-edit {
@@ -211,9 +212,9 @@ h1, .type-hero {
   background: rgba(24, 20, 16, .84); color: var(--frost);
   font-family: var(--font-mono); font-size: .72rem;
   text-transform: uppercase; letter-spacing: .12em;
-  padding: .45rem; opacity: 0; transition: opacity .2s;
+  padding: .45rem; opacity: 0; pointer-events: none; transition: opacity .2s;
 }
-.photo:hover .photo-edit, .photo:focus-within .photo-edit { opacity: 1; }
+body.owner-mode .photo:hover .photo-edit, body.owner-mode .photo:focus-within .photo-edit { opacity: 1; }
 .float {
   position: absolute; font-family: var(--font-mono);
   color: var(--slate); opacity: .12; font-size: 1.4rem;
@@ -272,9 +273,12 @@ h1, .type-hero {
   display: grid; place-items: center;
   font-family: var(--font-mono); font-size: .75rem;
   color: var(--slate); margin: .9rem 0;
-  overflow: hidden; cursor: pointer; transition: border-color .2s;
+  overflow: hidden; cursor: default; transition: border-color .2s;
 }
-.proof:hover { border-color: var(--acc); color: var(--frost); }
+body.owner-mode .proof { cursor: pointer; }
+body.owner-mode .proof:hover { border-color: var(--acc); color: var(--frost); }
+.owner-only { display: none !important; }
+body.owner-mode .owner-only { display: inline-block !important; }
 .proof.has-img { height: 150px; border-style: solid; border-color: var(--border); }
 .proof img { width: 100%; height: 100%; object-fit: cover; display: block; }
 

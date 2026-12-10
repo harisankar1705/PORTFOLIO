@@ -108,6 +108,7 @@ function applySavedImages(){
 }
 
 function openImgPicker(slot){
+  if(!document.body.classList.contains("owner-mode")) return;
   activeSlot = slot;
   $("#imgPicker").value = "";
   $("#imgPicker").click();
@@ -138,8 +139,9 @@ document.addEventListener("click", e => {
 const cats = ["All",...new Set(achievements.map(a => a[0]))];
 $("#filters").innerHTML = cats.map((c,i) => `<button class="${i?"":"on"}">${c}</button>`).join("");
 function drawAch(cat){
+  const isOwner = document.body.classList.contains("owner-mode");
   $("#achGrid").innerHTML = achievements.map((a,i) => [a,i]).filter(([a]) => cat==="All" || a[0]===cat).map(([a,i]) =>
-    `<article class="card"><span class="tag">${a[0]}</span><h3>${esc(a[1])}</h3><p>${esc(a[2])}</p><div class="proof" data-img="ach-${i}">Click to add/change proof image</div><p class="sample">${a[3]} &middot; <a href="#">Link</a></p></article>`).join("");
+    `<article class="card"><span class="tag">${a[0]}</span><h3>${esc(a[1])}</h3><p>${esc(a[2])}</p><div class="proof" data-img="ach-${i}">${isOwner ? "Click to add/change proof image" : "Proof image"}</div><p class="sample">${a[3]} &middot; <a href="#">Link</a></p></article>`).join("");
   applySavedImages();
 }
 $("#filters").addEventListener("click", e => {
@@ -149,21 +151,56 @@ $("#filters").addEventListener("click", e => {
 });
 
 /* ---- Projects and certificates ---- */
+const CERT_KEY = "portfolio_certs";
+try {
+  const savedCerts = JSON.parse(localStorage.getItem(CERT_KEY) || "null");
+  if (Array.isArray(savedCerts)) { certs.length = 0; certs.push(...savedCerts); }
+} catch {}
+function saveCerts() {
+  try { localStorage.setItem(CERT_KEY, JSON.stringify(certs)); } catch {}
+}
+
 $("#projGrid").innerHTML = projects.map((p,i) =>
-  `<article class="card"><div class="proof" data-img="proj-${i}">Click to add/change preview image</div><h3>${p[0]}</h3><p>${p[1]}</p><p class="sample">${p[2]}</p><div class="btns"><a class="btn ghost" href="${p[3]}">GitHub</a><a class="btn" href="${p[4]}">Live Demo</a></div></article>`).join("");
-$("#certGrid").innerHTML = certs.map((c,i) =>
-  `<article class="card"><h3>${c[0]}</h3><p class="muted">${c[1]} &middot; ${c[2]}</p><button class="btn ghost" data-c="${i}">View Certificate</button></article>`).join("");
+  `<article class="card"><div class="proof" data-img="proj-${i}">Preview image</div><h3>${p[0]}</h3><p>${p[1]}</p><p class="sample">${p[2]}</p><div class="btns"><a class="btn ghost" href="${p[3]}">GitHub</a><a class="btn" href="${p[4]}">Live Demo</a></div></article>`).join("");
+
+function drawCerts() {
+  $("#certGrid").innerHTML = certs.map((c,i) =>
+    `<article class="card"><h3>${esc(c[0])}</h3><p class="muted">${esc(c[1])} &middot; ${esc(c[2])}</p><div class="btns"><button class="btn ghost" data-c="${i}">View Certificate</button><button class="btn ghost owner-only" data-del-cert="${i}">Delete</button></div></article>`).join("");
+}
+drawCerts();
+
 $("#certGrid").addEventListener("click", e => {
+  if(e.target.dataset.delCert !== undefined) {
+    if(!document.body.classList.contains("owner-mode")) return;
+    certs.splice(Number(e.target.dataset.delCert), 1);
+    saveCerts();
+    drawCerts();
+    return;
+  }
   if(e.target.dataset.c){
     const idx = e.target.dataset.c;
+    const isOwner = document.body.classList.contains("owner-mode");
     $("#mTitle").textContent = certs[idx][0];
     const mp = $("#mProof");
     mp.dataset.img = `cert-${idx}`;
     mp.classList.remove("has-img");
-    mp.textContent = "Click to add/change certificate image";
+    mp.textContent = isOwner ? "Click to add/change certificate image" : "Certificate image";
     applySavedImages();
     $("#modal").classList.add("open");
   }
+});
+$("#addCertBtn").addEventListener("click", () => {
+  if(!document.body.classList.contains("owner-mode")) return;
+  const title = $("#certTitle").value.trim();
+  const org = $("#certOrg").value.trim() || "Organisation";
+  const date = $("#certDate").value.trim() || "2026";
+  if(!title) return;
+  certs.push([title, org, date]);
+  $("#certTitle").value = "";
+  $("#certOrg").value = "";
+  $("#certDate").value = "";
+  saveCerts();
+  drawCerts();
 });
 $("#mClose").onclick = () => $("#modal").classList.remove("open");
 $("#modal").onclick = e => { if(e.target.id==="modal") e.target.classList.remove("open"); };
@@ -300,9 +337,10 @@ $("#saveEdits").addEventListener("click", () => {
 });
 
 $("#resetEdits").addEventListener("click", () => {
-  if (!confirm("Reset all rewritten text and skills back to original?")) return;
+  if (!confirm("Reset all rewritten text, skills, and certificates back to original?")) return;
   localStorage.removeItem(EDIT_KEY);
   localStorage.removeItem(SKILL_KEY);
+  localStorage.removeItem(CERT_KEY);
   location.reload();
 });
 

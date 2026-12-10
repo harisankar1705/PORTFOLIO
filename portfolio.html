@@ -54,11 +54,12 @@ h1,.type-hero{font-family:var(--font-display);font-size:clamp(2.8rem,6vw,5.2rem)
 .photo-orbit i{position:absolute;top:-4px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc)}
 @keyframes photoSpin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
 @keyframes photoPulse{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.03);opacity:1}}
-.photo{position:relative;width:250px;height:250px;z-index:1;border-radius:50%;border:2px solid rgba(212,175,55,.6);background:var(--bg2);display:grid;place-items:center;text-align:center;color:var(--slate);box-shadow:var(--shadow);overflow:hidden;cursor:pointer;transition:transform .3s ease,border-color .3s ease}
+.photo{position:relative;width:250px;height:250px;z-index:1;border-radius:50%;border:2px solid rgba(212,175,55,.6);background:var(--bg2);display:grid;place-items:center;text-align:center;color:var(--slate);box-shadow:var(--shadow);overflow:hidden;cursor:default;transition:transform .3s ease,border-color .3s ease}
+body.owner-mode .photo{cursor:pointer}
 .photo-wrap:hover .photo{transform:scale(1.02);border-color:var(--acc)}
 .photo img{width:100%;height:100%;object-fit:cover;display:block}
-.photo-edit{position:absolute;inset:auto 0 0;background:rgba(24,20,16,.84);color:var(--frost);font-family:var(--font-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;padding:.45rem;opacity:0;transition:opacity .2s}
-.photo:hover .photo-edit,.photo:focus-within .photo-edit{opacity:1}
+.photo-edit{position:absolute;inset:auto 0 0;background:rgba(24,20,16,.84);color:var(--frost);font-family:var(--font-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;padding:.45rem;opacity:0;pointer-events:none;transition:opacity .2s}
+body.owner-mode .photo:hover .photo-edit,body.owner-mode .photo:focus-within .photo-edit{opacity:1}
 .float{position:absolute;font-family:var(--font-mono);color:var(--slate);opacity:.12;font-size:1.4rem;animation:fl 7s ease-in-out infinite;pointer-events:none}
 .f1{top:20%;left:6%}.f2{top:72%;left:45%;animation-delay:1s}.f3{top:16%;left:55%;animation-delay:2s}.f4{top:82%;left:10%;animation-delay:3s}
 @keyframes fl{50%{transform:translateY(-18px) rotate(4deg)}}
@@ -74,8 +75,11 @@ h1,.type-hero{font-family:var(--font-display);font-size:clamp(2.8rem,6vw,5.2rem)
 .card .btn{margin-top:1rem}
 .tag{display:inline-block;font-family:var(--font-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.18em;background:var(--olive);color:#F5EFE6;border:1px solid var(--border);border-radius:4px;padding:.2rem .65rem;margin-bottom:.7rem}
 .sample{display:inline-block;font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.2em;color:var(--acc);margin-bottom:.6rem}
-.proof{position:relative;height:96px;border:1px dashed var(--border);border-radius:6px;display:grid;place-items:center;font-family:var(--font-mono);font-size:.75rem;color:var(--slate);margin:.9rem 0;overflow:hidden;cursor:pointer;transition:border-color .2s}
-.proof:hover{border-color:var(--acc);color:var(--frost)}
+.proof{position:relative;height:96px;border:1px dashed var(--border);border-radius:6px;display:grid;place-items:center;font-family:var(--font-mono);font-size:.75rem;color:var(--slate);margin:.9rem 0;overflow:hidden;cursor:default;transition:border-color .2s}
+body.owner-mode .proof{cursor:pointer}
+body.owner-mode .proof:hover{border-color:var(--acc);color:var(--frost)}
+.owner-only{display:none!important}
+body.owner-mode .owner-only{display:inline-block!important}
 .proof.has-img{height:150px;border-style:solid;border-color:var(--border)}
 .proof img{width:100%;height:100%;object-fit:cover;display:block}
 /* skills */
@@ -282,6 +286,12 @@ body.cursor-orbit .cursor-ring::before,body.cursor-orbit .cursor-ring::after{opa
 <section id="certifications" class="section alt reveal">
   <h2 class="title">Certifications</h2>
   <div class="grid3" id="certGrid"></div>
+  <div id="ownerCertForm" class="owner-skill-form">
+    <input id="certTitle" placeholder="Certificate title" aria-label="Certificate title">
+    <input id="certOrg" placeholder="Organisation (e.g. Coursera)" aria-label="Organisation">
+    <input id="certDate" placeholder="Date (e.g. 2026)" aria-label="Date">
+    <button class="btn" id="addCertBtn" type="button">Add Certificate</button>
+  </div>
 </section>
 
 <!-- ACTIVITIES + EDUCATION -->
@@ -451,6 +461,7 @@ function applySavedImages(){
 }
 
 function openImgPicker(slot){
+  if(!document.body.classList.contains("owner-mode")) return;
   activeSlot = slot;
   $("#imgPicker").value = "";
   $("#imgPicker").click();
@@ -481,8 +492,9 @@ document.addEventListener("click", e => {
 const cats = ["All",...new Set(achievements.map(a => a[0]))];
 $("#filters").innerHTML = cats.map((c,i) => `<button class="${i?"":"on"}">${c}</button>`).join("");
 function drawAch(cat){
+  const isOwner = document.body.classList.contains("owner-mode");
   $("#achGrid").innerHTML = achievements.map((a,i) => [a,i]).filter(([a]) => cat==="All" || a[0]===cat).map(([a,i]) =>
-    `<article class="card"><span class="tag">${a[0]}</span><h3>${esc(a[1])}</h3><p>${esc(a[2])}</p><div class="proof" data-img="ach-${i}">Click to add/change proof image</div><p class="sample">${a[3]} &middot; <a href="#">Link</a></p></article>`).join("");
+    `<article class="card"><span class="tag">${a[0]}</span><h3>${esc(a[1])}</h3><p>${esc(a[2])}</p><div class="proof" data-img="ach-${i}">${isOwner ? "Click to add/change proof image" : "Proof image"}</div><p class="sample">${a[3]} &middot; <a href="#">Link</a></p></article>`).join("");
   applySavedImages();
 }
 $("#filters").addEventListener("click", e => {
@@ -492,21 +504,56 @@ $("#filters").addEventListener("click", e => {
 });
 
 /* ---- Projects and certificates ---- */
+const CERT_KEY = "portfolio_certs";
+try {
+  const savedCerts = JSON.parse(localStorage.getItem(CERT_KEY) || "null");
+  if (Array.isArray(savedCerts)) { certs.length = 0; certs.push(...savedCerts); }
+} catch {}
+function saveCerts() {
+  try { localStorage.setItem(CERT_KEY, JSON.stringify(certs)); } catch {}
+}
+
 $("#projGrid").innerHTML = projects.map((p,i) =>
-  `<article class="card"><div class="proof" data-img="proj-${i}">Click to add/change preview image</div><h3>${p[0]}</h3><p>${p[1]}</p><p class="sample">${p[2]}</p><div class="btns"><a class="btn ghost" href="${p[3]}">GitHub</a><a class="btn" href="${p[4]}">Live Demo</a></div></article>`).join("");
-$("#certGrid").innerHTML = certs.map((c,i) =>
-  `<article class="card"><h3>${c[0]}</h3><p class="muted">${c[1]} &middot; ${c[2]}</p><button class="btn ghost" data-c="${i}">View Certificate</button></article>`).join("");
+  `<article class="card"><div class="proof" data-img="proj-${i}">Preview image</div><h3>${p[0]}</h3><p>${p[1]}</p><p class="sample">${p[2]}</p><div class="btns"><a class="btn ghost" href="${p[3]}">GitHub</a><a class="btn" href="${p[4]}">Live Demo</a></div></article>`).join("");
+
+function drawCerts() {
+  $("#certGrid").innerHTML = certs.map((c,i) =>
+    `<article class="card"><h3>${esc(c[0])}</h3><p class="muted">${esc(c[1])} &middot; ${esc(c[2])}</p><div class="btns"><button class="btn ghost" data-c="${i}">View Certificate</button><button class="btn ghost owner-only" data-del-cert="${i}">Delete</button></div></article>`).join("");
+}
+drawCerts();
+
 $("#certGrid").addEventListener("click", e => {
+  if(e.target.dataset.delCert !== undefined) {
+    if(!document.body.classList.contains("owner-mode")) return;
+    certs.splice(Number(e.target.dataset.delCert), 1);
+    saveCerts();
+    drawCerts();
+    return;
+  }
   if(e.target.dataset.c){
     const idx = e.target.dataset.c;
+    const isOwner = document.body.classList.contains("owner-mode");
     $("#mTitle").textContent = certs[idx][0];
     const mp = $("#mProof");
     mp.dataset.img = `cert-${idx}`;
     mp.classList.remove("has-img");
-    mp.textContent = "Click to add/change certificate image";
+    mp.textContent = isOwner ? "Click to add/change certificate image" : "Certificate image";
     applySavedImages();
     $("#modal").classList.add("open");
   }
+});
+$("#addCertBtn").addEventListener("click", () => {
+  if(!document.body.classList.contains("owner-mode")) return;
+  const title = $("#certTitle").value.trim();
+  const org = $("#certOrg").value.trim() || "Organisation";
+  const date = $("#certDate").value.trim() || "2026";
+  if(!title) return;
+  certs.push([title, org, date]);
+  $("#certTitle").value = "";
+  $("#certOrg").value = "";
+  $("#certDate").value = "";
+  saveCerts();
+  drawCerts();
 });
 $("#mClose").onclick = () => $("#modal").classList.remove("open");
 $("#modal").onclick = e => { if(e.target.id==="modal") e.target.classList.remove("open"); };
@@ -643,9 +690,10 @@ $("#saveEdits").addEventListener("click", () => {
 });
 
 $("#resetEdits").addEventListener("click", () => {
-  if (!confirm("Reset all rewritten text and skills back to original?")) return;
+  if (!confirm("Reset all rewritten text, skills, and certificates back to original?")) return;
   localStorage.removeItem(EDIT_KEY);
   localStorage.removeItem(SKILL_KEY);
+  localStorage.removeItem(CERT_KEY);
   location.reload();
 });
 
