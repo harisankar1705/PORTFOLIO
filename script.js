@@ -638,11 +638,14 @@ $("#addCertBtn").addEventListener("click", () => {
 $("#mClose").onclick = () => $("#modal").classList.remove("open");
 $("#modal").onclick = e => { if (e.target.id === "modal") e.target.classList.remove("open"); };
 const scClose = $("#showcaseClose");
+const scX = $("#showcaseX");
 const scPop = $("#showcasePopup");
-if (scClose && scPop) {
-  scClose.onclick = () => scPop.classList.remove("open");
-  scPop.onclick = e => { if (e.target.id === "showcasePopup") scPop.classList.remove("open"); };
-  addEventListener("keydown", e => { if (e.key === "Escape") scPop.classList.remove("open"); });
+if (scPop) {
+  const hideShowcase = () => scPop.classList.remove("open");
+  if (scClose) scClose.onclick = hideShowcase;
+  if (scX) scX.onclick = hideShowcase;
+  scPop.onclick = e => { if (e.target.id === "showcasePopup") hideShowcase(); };
+  addEventListener("keydown", e => { if (e.key === "Escape") hideShowcase(); });
 }
 
 drawSkills(); drawAch("All"); applySavedImages();
