@@ -46,7 +46,7 @@ openPortal();</textarea>
   <nav id="menu">
     <a href="#home">whoami</a><a href="#about">about</a><a href="#skills">skills</a>
     <a href="#achievements">records</a><a href="#projects">projects</a>
-    <a href="#certifications">certs</a><a href="#activities">edu</a>
+    <a href="#github">github</a><a href="#certifications">certs</a><a href="#activities">edu</a>
     <a href="#contact">contact</a>
     <button id="theme" class="icon-btn" aria-label="Toggle theme">&#9788;</button>
   </nav>
@@ -129,6 +129,18 @@ openPortal();</textarea>
     <button class="btn ghost" id="cancelProjBtn" type="button" hidden>Cancel</button>
   </div>
   <p id="projStatus" class="muted" aria-live="polite"></p>
+</section>
+
+<!-- GITHUB LIVE FEED -->
+<section id="github" class="section">
+  <p class="cmd-line" data-type>hari@matrix:~$ curl api.github.com/users/harisankar1705/repos</p>
+  <h2 class="title" data-type>// 04b. GitHub Live Feed</h2>
+  <div id="ghProfile" class="muted">Connecting to GitHub (@harisankar1705)...</div>
+  <div class="btns">
+    <button class="btn ghost" id="ghRefreshBtn" type="button">./sync_github.sh</button>
+    <a class="btn" href="https://github.com/harisankar1705" target="_blank" rel="noopener">Open GitHub Profile</a>
+  </div>
+  <div class="grid3" id="ghGrid"></div>
 </section>
 
 <!-- CERTIFICATIONS -->

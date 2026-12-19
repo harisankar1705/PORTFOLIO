@@ -668,3 +668,47 @@ $("#resetEdits").addEventListener("click", () => {
 });
 
 $("#lockOwner").addEventListener("click", () => setOwnerMode(false));
+
+/* ---- Live GitHub API Feed ---- */
+const GH_USER = "harisankar1705";
+async function loadGitHub() {
+  const profEl = $("#ghProfile");
+  const gridEl = $("#ghGrid");
+  if (!profEl || !gridEl) return;
+  profEl.textContent = `Connecting to GitHub (@${GH_USER})...`;
+  gridEl.innerHTML = "";
+  try {
+    const [uRes, rRes] = await Promise.all([
+      fetch(`https://api.github.com/users/${GH_USER}`),
+      fetch(`https://api.github.com/users/${GH_USER}/repos?sort=updated&per_page=12`)
+    ]);
+    if (!uRes.ok || !rRes.ok) throw new Error(`HTTP ${uRes.status}/${rRes.status}`);
+    const user = await uRes.json();
+    const repos = await rRes.json();
+    profEl.textContent = `@${user.login} | Public Repos: ${user.public_repos} | Followers: ${user.followers} | Following: ${user.following}${user.bio ? " | " + user.bio : ""}`;
+    if (!Array.isArray(repos) || !repos.length) {
+      gridEl.innerHTML = `<article class="card"><h3>No public repos yet</h3><p class="muted">Repositories pushed to GitHub will appear here automatically.</p></article>`;
+      return;
+    }
+    gridEl.innerHTML = repos.map(r => {
+      const updated = r.updated_at ? new Date(r.updated_at).toLocaleDateString() : "";
+      const lang = r.language ? esc(r.language) : "Mixed";
+      const demoBtn = r.homepage ? `<a class="btn" href="${esc(r.homepage)}" target="_blank" rel="noopener">Live</a>` : "";
+      return `<article class="card">
+        <span class="tag">${lang}</span>
+        <h3>${esc(r.name)}</h3>
+        <p>${esc(r.description || "No description provided.")}</p>
+        <p class="sample">Stars: ${r.stargazers_count || 0} &middot; Forks: ${r.forks_count || 0}${updated ? " &middot; Updated: " + esc(updated) : ""}</p>
+        <div class="btns">
+          <a class="btn ghost" href="${esc(r.html_url)}" target="_blank" rel="noopener">Repo</a>
+          ${demoBtn}
+        </div>
+      </article>`;
+    }).join("");
+  } catch (err) {
+    profEl.textContent = `Could not reach GitHub API (${err.message}). View repos directly on GitHub.`;
+  }
+}
+const ghBtn = $("#ghRefreshBtn");
+if (ghBtn) ghBtn.addEventListener("click", loadGitHub);
+loadGitHub();
