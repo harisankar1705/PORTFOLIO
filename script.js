@@ -34,42 +34,48 @@ const certs = [
   ["SAMPLE: Online course completion","Organisation","Date"]
 ];
 
-const DEFAULT_PORTRAIT = [
-"                                                          ",
-"                                                          ",
-"                                                          ",
-"                             00                           ",
-"                                                          ",
-"                                                          ",
-"                                                         0",
-"                                                         0",
-"                   00000000000                           0",
-"               0000011100000000                           ",
-"              000011110110000000                          ",
-"              000011111111100000             000          ",
-"   00         001111110 0    0000           00000         ",
-"   0             00 1000000000       00    000    0       ",
-" 000           00 001100   1 00100   101   0110000 0      ",
-" 000               010000000111000   010   00000000       ",
-"000              0 0110000001111000 0100    0000000 0     ",
-"000        1  0000 0110011 1111100  001      0  0    0 0  ",
-"000           000 0111111111110100  00       0   00001100 ",
-"0              001 10000111111000   0        0      000000",
-"               0000   0   01110000           0  0 0000  00",
-"               00  000000 01100000           0   00 00 000",
-"                0 0 001101110000             0000 0000 000",
-"                 000   0110000               000000000 000",
-"                    0 00000      000         000000000    ",
-"                      0 0       00000        000000000    ",
-"                              000000011110    0000000     ",
-"             1111111      000011111111111111 0000000      ",
-"   01111111111111111111111111111111111111111111111111     ",
-"11111111111111111111111111111111111111111111111111111111  ",
-"11111111111111111111111111111111111111111111111111111111  ",
-"111111111111111111111111111111111111111111111111111111111 ",
-"1111111111111111111111111111111111111111111111111111111111",
-"1111111111111111111111111111111111111111111111111111111111"
-].join("\n");
+const DEFAULT_PORTRAIT_HEX = [
+"97101111111111111111111111111111111111111111111111111111111111122222222222222222",
+"88101111111111111111111111111111111111111111101111111111111111111111112111111111",
+"78101111111111111111111111111011100110111100000000111111111111111111111111111111",
+"78010111111111111111111000000000000000000000000100000111111111111111111111111111",
+"84013011111111111111110000000000010010001000111011100001111111111111111111111111",
+"76001011111111111111001000010000000001001000010001000001111111111111111111111211",
+"77000111011111111100000000001000000000000000000000200000011111111112112111112222",
+"67000111111111111100000000000001000000001000000000000000001111122122222222222222",
+"77000111111110111000000010000000011000100000000010110000001111122222222222222222",
+"86000111111001111000000000000000011111011122200000101000000121122222222222222222",
+"82000111111111011000000001121123355456554443332000100000000121122222222222222222",
+"54000111111111100000000013344555666666555554433210000000000221122222222222222222",
+"63000111111111010000000134455555656566555544443211000000000221122222222222222222",
+"71001111111111110000001233455566666787765545543211100000001222122223222111111111",
+"14001111113150110000001223456676779854433334434432110000002221122333332221111111",
+"10001111124341111100001233456778775111246713234433200000002221133322222222222222",
+"10001111222111111111100110110246726442232323455543300013652221134422222222222222",
+"1000111347621111111111013443331154555248343356565431001563622214effbe92222222222",
+"10001123343111111111111121701833654543446767466654320024736221133433322222222222",
+"10001334532111111111212221223314665555555664987654410167432221123322222222222222",
+"10001445542111111111111133443325765325642578877554321144642221132322222222222222",
+"11023443321111111111111034444236a7777488777776555332113622222111132222233333cc33",
+"20023432321111111111111123345463536546778767765544311111222221002522222222223332",
+"20011212111111111111111113345540130111145766654343221112222222001322222222222222",
+"20011211111111111111111112344103346533235565644222211112222222001322222222222122",
+"21011111111111111111111110231232234444356655543322111112222222000322222223232133",
+"21011111111111111111111111122332455454666655433211112212222222100322222223332123",
+"10011111111111111111111111102333431245554313322110123212222222100322222233332123",
+"21011111111111111111111111110212332334434221121111333222222222100232222233333110",
+"10011111111111111111111111111101223313322110100245433321222222000233322333332121",
+"10011101111111111111111111111110121121211010024554443324ab6322100222322333432121",
+"2001110111111111111111113aaaaaa62110111110244449bccccdccb9ab99891223322222210021",
+"10011111111215a9aaaaabbbbaabbbbabbb323333abccccddcdcbbabbabaabbbbccccccbba521121",
+"1011121179baabbaabbbbbbbbbaaba9bccdddccbcccbaaabcbbbabbaabbbcdbdbddddbddcccb9122",
+"10117aaabaabbbbabbaabbbbbbbba9abbcdccbbbbabbccccbbbccbbacbcd9dddcddeddddddcddcb2",
+"118baabbbbbbbbbbabbbcbbbbbcbbbcdddcdaadcabccccbacbccbacccdbdeddcedddddcddddcbbcc",
+"1abaaaaababbbbbbbbbbbbbbcbbbcabaaabcdcbcbdcbbacddccbbbccdbddddddddddddddddcccccc",
+"9bbabaabbbbbabbbbbbccbcbcccbb8bbcccbbccbcbbbcccbcbdcbcddddddeeeddddddddddddcccca",
+"ababc9abbbbbbccccccbbbccccbba9bbcbcbcccbcbabccccaccccccddbdeddcddccddddddcdcccbb",
+"9baba9bbbbbbbbccbcbbcbbcccabbcdcdbbcdbcbabcdcccaccddddbccddddbdddddcccddcddcccba"
+];
 
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -161,35 +167,61 @@ let savedImgs = {};
 try { savedImgs = JSON.parse(localStorage.getItem(IMG_KEY) || "{}"); } catch {}
 let activeSlot = null;
 
-function imageToBinaryAscii(dataUrl, cb) {
+function renderBinaryPortrait(hexRows) {
+  const cv = $("#binaryCanvas");
+  if (!cv || !Array.isArray(hexRows) || !hexRows.length) return;
+  const cx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  const rows = hexRows.length;
+  const cols = hexRows[0].length;
+  const cw = W / cols;
+  const ch = H / rows;
+  cx.fillStyle = "#000000";
+  cx.fillRect(0, 0, W, H);
+  cx.font = `bold ${Math.ceil(ch * 0.96)}px "JetBrains Mono", monospace`;
+  cx.textAlign = "center";
+  cx.textBaseline = "middle";
+  for (let y = 0; y < rows; y++) {
+    const row = hexRows[y];
+    for (let x = 0; x < cols; x++) {
+      const lv = parseInt(row[x], 16) / 15;
+      const bit = lv >= 0.3 ? "1" : "0";
+      const alpha = Math.max(0.08, Math.min(1, lv * 1.15));
+      const g = Math.round(90 + lv * 165);
+      const rb = Math.round(Math.max(0, lv - 0.65) * 200);
+      cx.fillStyle = `rgba(${rb}, ${g}, ${rb}, ${alpha.toFixed(2)})`;
+      cx.fillText(bit, (x + 0.5) * cw, (y + 0.5) * ch);
+    }
+  }
+}
+
+function imageToBinaryHex(dataUrl, cb) {
   const img = new Image();
   img.onload = () => {
-    const cols = 58, rows = 34;
+    const cols = 80, rows = 40;
     const c = document.createElement("canvas");
     c.width = cols; c.height = rows;
     const cx = c.getContext("2d");
     cx.drawImage(img, 0, 0, cols, rows);
     const data = cx.getImageData(0, 0, cols, rows).data;
-    let out = "";
+    const hexRows = [];
     for (let y = 0; y < rows; y++) {
+      let row = "";
       for (let x = 0; x < cols; x++) {
         const i = (y * cols + x) * 4;
-        const lum = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
-        out += lum > 0.42 ? "1" : (lum > 0.18 ? "0" : " ");
+        const lum = Math.min(15, Math.max(0, Math.round((0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) * 15 / 255)));
+        row += lum.toString(16);
       }
-      if (y < rows - 1) out += "\n";
+      hexRows.push(row);
     }
-    cb(out);
+    cb(hexRows);
   };
   img.src = dataUrl;
 }
 
 function applySavedImages() {
-  const asciiEl = $("#asciiPortrait");
+  renderBinaryPortrait(Array.isArray(savedImgs.profileHex) ? savedImgs.profileHex : DEFAULT_PORTRAIT_HEX);
   const realEl = $("#profileImg");
-  if (asciiEl) {
-    asciiEl.textContent = savedImgs.profileAscii || DEFAULT_PORTRAIT;
-  }
   if (realEl && savedImgs.profile) {
     realEl.src = savedImgs.profile;
   }
@@ -242,8 +274,8 @@ $("#imgPicker").addEventListener("change", e => {
     if (activeSlot === "profile") {
       compressImage(reader.result, compressed => {
         savedImgs.profile = compressed;
-        imageToBinaryAscii(reader.result, ascii => {
-          savedImgs.profileAscii = ascii;
+        imageToBinaryHex(reader.result, hexRows => {
+          savedImgs.profileHex = hexRows;
           saveImgsSafe();
           applySavedImages();
         });
@@ -262,15 +294,15 @@ $("#imgPicker").addEventListener("change", e => {
 
 $("#photoBox").addEventListener("pointerenter", () => {
   $("#photoBox").classList.add("reveal-pic");
-  const realEl = $("#profileImg"), asciiEl = $("#asciiPortrait");
+  const realEl = $("#profileImg"), cvEl = $("#binaryCanvas");
   if (realEl) realEl.style.opacity = "1";
-  if (asciiEl) asciiEl.style.opacity = "0";
+  if (cvEl) cvEl.style.opacity = "0";
 });
 $("#photoBox").addEventListener("pointerleave", () => {
   $("#photoBox").classList.remove("reveal-pic");
-  const realEl = $("#profileImg"), asciiEl = $("#asciiPortrait");
+  const realEl = $("#profileImg"), cvEl = $("#binaryCanvas");
   if (realEl) realEl.style.opacity = "0";
-  if (asciiEl) asciiEl.style.opacity = "1";
+  if (cvEl) cvEl.style.opacity = "1";
 });
 $("#photoBox").addEventListener("click", () => openImgPicker("profile"));
 $("#photoBox").addEventListener("keydown", e => {

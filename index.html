@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <canvas id="matrixBg" aria-hidden="true"></canvas>
@@ -67,9 +67,9 @@ openPortal();</textarea>
     </div>
     <div class="links"><a href="https://github.com/harisankar1705" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/b-harisankar-260280422" target="_blank" rel="noopener">LinkedIn</a></div>
   </div>
-  <div class="photo" id="photoBox" role="button" tabindex="0" aria-label="Binary 0 and 1 portrait of B Harisankar" style="position:relative;overflow:hidden;">
-    <img id="profileImg" class="profile-real" src="profile.jpg" alt="B Harisankar" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% center;opacity:0;transition:opacity 30s linear;pointer-events:none;">
-    <pre id="asciiPortrait" class="ascii-portrait" style="position:relative;z-index:1;margin:0;opacity:1;transition:opacity 30s linear;"></pre>
+  <div class="photo" id="photoBox" role="button" tabindex="0" aria-label="Binary 0 and 1 portrait of B Harisankar" style="position:relative;overflow:hidden;padding:0;width:min(380px,90vw);aspect-ratio:444/398;background:#000;">
+    <img id="profileImg" class="profile-real" src="profile.jpg" alt="B Harisankar" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity 30s linear;pointer-events:none;">
+    <canvas id="binaryCanvas" class="ascii-portrait" width="444" height="398" style="position:relative;z-index:1;display:block;width:100%;height:100%;opacity:1;transition:opacity 30s linear;"></canvas>
     <span class="photo-edit">Change photo</span>
   </div>
 </section>
@@ -216,6 +216,6 @@ openPortal();</textarea>
 <button id="top" aria-label="Back to top">&uarr;</button>
 <div id="modal" class="modal"><div class="card"><h3 id="mTitle"></h3><div class="proof" id="mProof">Certificate image</div><button class="btn" id="mClose">Close</button></div></div>
 <input type="file" id="imgPicker" accept="image/*" hidden>
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>
