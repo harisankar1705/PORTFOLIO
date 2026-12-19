@@ -785,25 +785,25 @@ const DECODE_CHARS = "01@#$%&*!?/<>[]=+";
 
 function decodePortalMsg(msg) {
   let frame = 0;
-  const totalFrames = msg.length * 2 + 6;
+  const totalFrames = msg.length * 4 + 10;
   function step() {
     let out = "";
-    const resolved = Math.floor(frame / 2);
+    const resolved = Math.floor(frame / 4);
     for (let i = 0; i < msg.length; i++) {
       const ch = msg[i];
       if (ch === " ") out += " ";
       else if (i < resolved) out += ch;
-      else if (i < resolved + 5) out += DECODE_CHARS[Math.floor(Math.random() * DECODE_CHARS.length)];
+      else if (i < resolved + 6) out += DECODE_CHARS[Math.floor(Math.random() * DECODE_CHARS.length)];
       else out += "";
     }
     portalType.textContent = out;
     frame++;
     if (frame <= totalFrames) {
-      setTimeout(step, 34);
+      setTimeout(step, 58);
     } else {
       portalType.textContent = msg;
       portalHint.hidden = false;
-      setTimeout(enterCV, 1300);
+      setTimeout(enterCV, 1600);
     }
   }
   step();
@@ -1269,9 +1269,9 @@ function startScrollTyping() {
       if (el.dataset.typedDone || document.body.classList.contains("owner-mode")) return;
       const full = el.dataset.fullText || "";
       let resolved = 0;
-      const stride = full.length > 140 ? 4 : (full.length > 70 ? 2 : 1);
-      const speed = full.length > 100 ? 18 : 26;
-      const scrambleSpan = 4;
+      const stride = full.length > 180 ? 2 : 1;
+      const speed = full.length > 100 ? 45 : 65;
+      const scrambleSpan = 6;
       function tick() {
         if (document.body.classList.contains("owner-mode")) {
           el.textContent = full;
