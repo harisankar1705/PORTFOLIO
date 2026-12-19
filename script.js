@@ -175,21 +175,38 @@ function enterCV() {
   startScrollTyping();
 }
 
-function openPortal() {
-  gateBox.style.display = "none";
-  portalScreen.classList.add("open");
-  const msg = "HII WELCOME TO SECRET FOLDER";
-  let idx = 0;
+const DECODE_CHARS = "01@#$%&*!?/<>[]=+";
+
+function decodePortalMsg(msg) {
+  let frame = 0;
+  const totalFrames = msg.length * 2 + 6;
   function step() {
-    portalType.textContent = msg.slice(0, idx++);
-    if (idx <= msg.length) {
-      setTimeout(step, 58);
+    let out = "";
+    const resolved = Math.floor(frame / 2);
+    for (let i = 0; i < msg.length; i++) {
+      const ch = msg[i];
+      if (ch === " ") out += " ";
+      else if (i < resolved) out += ch;
+      else if (i < resolved + 5) out += DECODE_CHARS[Math.floor(Math.random() * DECODE_CHARS.length)];
+      else out += "";
+    }
+    portalType.textContent = out;
+    frame++;
+    if (frame <= totalFrames) {
+      setTimeout(step, 34);
     } else {
+      portalType.textContent = msg;
       portalHint.hidden = false;
       setTimeout(enterCV, 1300);
     }
   }
   step();
+}
+
+function openPortal() {
+  gateBox.style.display = "none";
+  portalScreen.classList.add("open");
+  decodePortalMsg("HII WELCOME TO SECRET FOLDER");
   portalScreen.addEventListener("click", enterCV);
   addEventListener("keydown", e => {
     if (e.key === "Enter" || e.key === " ") enterCV();
@@ -645,19 +662,27 @@ function startScrollTyping() {
       typer.unobserve(el);
       if (el.dataset.typedDone || document.body.classList.contains("owner-mode")) return;
       const full = el.dataset.fullText || "";
-      let i = 0;
-      const speed = full.length > 90 ? 10 : 22;
-      el.textContent = "";
+      let resolved = 0;
+      const stride = full.length > 140 ? 4 : (full.length > 70 ? 2 : 1);
+      const speed = full.length > 100 ? 18 : 26;
+      const scrambleSpan = 4;
       function tick() {
         if (document.body.classList.contains("owner-mode")) {
           el.textContent = full;
           el.dataset.typedDone = "1";
           return;
         }
-        el.textContent = full.slice(0, ++i);
-        if (i < full.length) {
+        let out = full.slice(0, resolved);
+        const end = Math.min(full.length, resolved + scrambleSpan);
+        for (let k = resolved; k < end; k++) {
+          out += full[k] === " " ? " " : DECODE_CHARS[Math.floor(Math.random() * DECODE_CHARS.length)];
+        }
+        el.textContent = out;
+        if (resolved < full.length) {
+          resolved = Math.min(full.length, resolved + stride);
           typeTimers.set(el, setTimeout(tick, speed));
         } else {
+          el.textContent = full;
           el.dataset.typedDone = "1";
         }
       }
