@@ -109,13 +109,61 @@ if (matrixCanvas && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   }, 55);
 }
 
-/* ---- Debug gate & Secret Portal ---- */
+/* ---- Debug gate & Secret Portal (Scrambled each load) ---- */
 const debugGate = $("#debugGate");
 const gateBox = $("#gateBox");
 const portalScreen = $("#portalScreen");
 const portalType = $("#portalType");
 const portalHint = $("#portalHint");
 let portalEntered = false;
+
+const DEBUG_CHALLENGES = [
+  {
+    hint: "Hint: Look at line 2 — something is missing at the end of the string.",
+    code: 'function openPortal() {\n  const key = "HARI_01;\n  return key;\n}\nopenPortal();'
+  },
+  {
+    hint: "Hint: Look at the last line — a closing parenthesis is missing.",
+    code: 'function openPortal(key) {\n  return key;\n}\nopenPortal("MATRIX_01";'
+  },
+  {
+    hint: "Hint: The function is missing its closing curly brace `}`.",
+    code: 'function openPortal() {\n  const key = "SECRET_01";\n  return key;\n\nopenPortal();'
+  },
+  {
+    hint: "Hint: Check the keyword spelling on line 1.",
+    code: 'funtion openPortal() {\n  const key = "ACCESS_01";\n  return key;\n}\nopenPortal();'
+  },
+  {
+    hint: "Hint: The quotes around the string on line 2 do not match.",
+    code: 'function openPortal() {\n  const key = \'NODE_01";\n  return key;\n}\nopenPortal();'
+  },
+  {
+    hint: "Hint: Line 3 forgot to return the key.",
+    code: 'function openPortal() {\n  const key = "PORTAL_01";\n  key;\n}\nopenPortal();'
+  }
+];
+
+let lastChallengeIdx = -1;
+try { lastChallengeIdx = Number(sessionStorage.getItem("last_debug_idx")); } catch {}
+function loadRandomChallenge() {
+  let idx = Math.floor(Math.random() * DEBUG_CHALLENGES.length);
+  if (DEBUG_CHALLENGES.length > 1 && idx === lastChallengeIdx) {
+    idx = (idx + 1 + Math.floor(Math.random() * (DEBUG_CHALLENGES.length - 1))) % DEBUG_CHALLENGES.length;
+  }
+  lastChallengeIdx = idx;
+  try { sessionStorage.setItem("last_debug_idx", String(idx)); } catch {}
+  const ch = DEBUG_CHALLENGES[idx];
+  const codeEl = $("#debugCode");
+  const hintEl = $("#gateHint");
+  const errEl = $("#debugErr");
+  if (codeEl) codeEl.value = ch.code;
+  if (hintEl) hintEl.textContent = ch.hint;
+  if (errEl) errEl.textContent = "";
+}
+loadRandomChallenge();
+const scrambleBtn = $("#scrambleBtn");
+if (scrambleBtn) scrambleBtn.addEventListener("click", loadRandomChallenge);
 
 function enterCV() {
   if (portalEntered) return;
