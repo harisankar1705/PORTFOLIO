@@ -3,89 +3,89 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>B Harisankar | Matrix Secret CV</title>
+<title>hari@matrix:~/secret-folder â€” B Harisankar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* ===== Matrix Terminal CV ===== */
+/* ===== Matrix Black & Green Terminal Console ===== */
 :root {
   --font-mono: 'JetBrains Mono', 'Courier New', monospace;
   --font-body: 'JetBrains Mono', 'Courier New', monospace;
-  --bg: #020804;
-  --bg2: #06140B;
+  --bg: #000000;
+  --bg2: #040D06;
   --frost: #D9FFE3;
-  --slate: #7CE89A;
+  --slate: #5CE67A;
   --acc: #00FF41;
   --err: #FF5555;
-  --btn-text: #020804;
-  --border: rgba(0, 255, 65, 0.34);
-  --shadow: 0 0 28px rgba(0, 255, 65, 0.14);
+  --btn-text: #000000;
+  --border: rgba(0, 255, 65, 0.36);
+  --shadow: 0 0 34px rgba(0, 255, 65, 0.16);
 }
 
 [data-theme=light] {
-  --bg: #EEF7F0;
+  --bg: #EDF7EF;
   --bg2: #DCEFE0;
-  --frost: #04200C;
-  --slate: #114020;
+  --frost: #03200B;
+  --slate: #114A22;
   --acc: #007A1F;
   --err: #C62828;
   --btn-text: #FFFFFF;
   --border: rgba(0, 122, 31, 0.38);
-  --shadow: 0 8px 24px rgba(4, 32, 12, 0.12);
+  --shadow: 0 8px 24px rgba(3, 32, 11, 0.12);
 }
 
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; font-size: 16px; }
 body {
   font-family: var(--font-body);
-  font-size: clamp(0.92rem, 1vw + 0.4rem, 1.08rem);
+  font-size: clamp(0.9rem, 0.95vw + 0.4rem, 1.05rem);
   line-height: 1.65;
   background: var(--bg);
   color: var(--slate);
   overflow-x: hidden;
+  padding: 16px 0 48px;
 }
 #matrixBg {
   position: fixed; inset: 0; z-index: 0;
   width: 100%; height: 100%;
-  opacity: 0.18; pointer-events: none;
+  opacity: 0.16; pointer-events: none;
 }
 [data-theme=light] #matrixBg { opacity: 0.08; }
-header, main, footer { position: relative; z-index: 2; }
 
 p, .intro { max-width: 64ch; }
 h1, h2, h3 { font-family: var(--font-mono); color: var(--frost); font-weight: 700; }
 a { color: var(--acc); text-decoration-color: var(--border); text-underline-offset: 4px; }
 a:hover { color: var(--frost); }
-.muted, small { color: var(--slate); opacity: .82; }
-.type-eyebrow {
-  font-size: .78rem; text-transform: uppercase; letter-spacing: .2em; color: var(--acc);
+.muted, small { color: var(--slate); opacity: .85; }
+.type-eyebrow, .cmd-line {
+  font-size: .78rem; letter-spacing: .12em; color: var(--acc);
 }
-.accent-word { color: var(--acc); text-shadow: 0 0 12px rgba(0, 255, 65, .45); }
+.accent-word { color: var(--acc); text-shadow: 0 0 12px rgba(0, 255, 65, .5); }
 :focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; }
 
 /* ===== Debug Gate & Secret Portal ===== */
 #debugGate {
   position: fixed; inset: 0; z-index: 150;
-  background: rgba(2, 8, 4, .98);
+  background: #000000;
   display: grid; place-items: center; padding: 20px;
-  transition: opacity .5s ease;
+  transition: opacity .45s ease;
 }
 #debugGate.hidden { opacity: 0; pointer-events: none; }
 .gate-box {
   width: min(680px, 94vw);
   background: var(--bg2);
   border: 1px solid var(--acc);
-  border-radius: 6px;
+  border-radius: 4px;
   padding: clamp(18px, 3vw, 32px);
   box-shadow: var(--shadow);
 }
-.gate-box h2 { font-size: clamp(1.1rem, 2.2vw, 1.5rem); margin: .5rem 0; color: var(--frost); }
+.gate-box h2 { font-size: clamp(1.05rem, 2vw, 1.45rem); margin: .5rem 0; color: var(--frost); }
 .gate-hint { font-size: .84rem; color: var(--slate); margin-bottom: .9rem; }
 #debugCode {
   width: 100%; min-height: 150px; padding: 14px;
   font-family: var(--font-mono); font-size: clamp(.85rem, 1.2vw, 1rem);
-  line-height: 1.55; color: var(--acc); background: #010502;
+  line-height: 1.55; color: var(--acc); background: #000000;
   border: 1px solid var(--border); border-radius: 4px; resize: vertical;
 }
 .gate-actions { display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; margin-top: .9rem; }
@@ -93,65 +93,87 @@ a:hover { color: var(--frost); }
 
 .portal-screen {
   display: none; text-align: center; padding: 48px 20px;
-  width: min(820px, 94vw);
+  width: min(860px, 94vw);
 }
 .portal-screen.open { display: grid; place-items: center; gap: 1rem; }
 .portal-title {
-  font-size: clamp(1.4rem, 3.8vw, 3rem);
+  font-size: clamp(1.35rem, 3.6vw, 2.8rem);
   color: var(--acc);
-  text-shadow: 0 0 18px rgba(0, 255, 65, .6);
+  text-shadow: 0 0 18px rgba(0, 255, 65, .65);
   letter-spacing: .08em;
   min-height: 1.4em;
 }
 .portal-sub { font-size: .82rem; letter-spacing: .16em; text-transform: uppercase; color: var(--slate); }
 
-/* nav */
-.nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 20;
-  display: flex; justify-content: space-between; align-items: center;
-  padding: .85rem clamp(16px, 3vw, 36px);
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
-  backdrop-filter: blur(6px);
+/* ===== Centered Rectangular Terminal Console (0.7x Point-to-Rectangle Open) ===== */
+.terminal-window {
+  position: relative; z-index: 2;
+  width: min(1220px, 94vw);
+  margin: 0 auto;
+  background: rgba(2, 8, 4, 0.94);
+  border: 1px solid var(--acc);
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transform-origin: center center;
+  transform: scale(0.015);
+  opacity: 0;
+  transition: transform 1.25s cubic-bezier(.16, 1, .3, 1), opacity 0.85s ease;
+}
+.terminal-window.console-open {
+  transform: scale(1);
+  opacity: 1;
+}
+[data-theme=light] .terminal-window { background: rgba(237, 247, 239, 0.96); }
+
+/* Terminal Titlebar + Nav */
+.term-bar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: .75rem clamp(14px, 2.5vw, 24px);
+  background: #031007;
   border-bottom: 1px solid var(--border);
 }
-.logo { font-weight: 700; font-size: 1.25rem; color: var(--frost); text-decoration: none; }
+[data-theme=light] .term-bar { background: var(--bg2); }
+.term-dots { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--acc); background: rgba(0, 255, 65, .22); }
+.dot.on { background: var(--acc); box-shadow: 0 0 8px var(--acc); }
+.logo { font-weight: 700; font-size: .92rem; color: var(--frost); text-decoration: none; margin-left: .4rem; }
 .logo span { color: var(--acc); }
-nav { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+nav { display: flex; gap: .85rem; align-items: center; flex-wrap: wrap; }
 nav a {
   color: var(--slate); text-decoration: none;
-  font-size: .75rem; text-transform: uppercase; letter-spacing: .12em;
+  font-size: .74rem; text-transform: uppercase; letter-spacing: .1em;
 }
 nav a:hover, nav a.active { color: var(--acc); }
 .burger, .icon-btn {
   background: transparent; border: 1px solid var(--border);
-  color: var(--frost); border-radius: 4px; padding: .35rem .65rem;
-  cursor: pointer; font-size: 1rem;
+  color: var(--frost); border-radius: 4px; padding: .3rem .6rem;
+  cursor: pointer; font-size: .95rem;
 }
 .burger { display: none; }
 
 /* hero */
 .hero {
-  max-width: min(1240px, 94vw); margin: 0 auto;
-  min-height: 88vh;
   display: flex; align-items: center; justify-content: space-between; gap: 2rem;
-  padding: 104px clamp(16px, 3vw, 32px) 48px;
+  padding: clamp(28px, 4vw, 52px) clamp(16px, 3vw, 32px);
 }
 .hero-text { flex: 1 1 460px; min-width: 0; }
 h1, .type-hero {
-  font-size: clamp(2.1rem, 5vw, 4.2rem);
+  font-size: clamp(2rem, 4.6vw, 3.8rem);
   line-height: 1.06; letter-spacing: -0.02em;
-  color: var(--frost); margin: .5rem 0 .8rem;
+  color: var(--frost); margin: .45rem 0 .75rem;
 }
-.hero h2 { font-size: clamp(.95rem, 1.5vw, 1.2rem); color: var(--acc); margin-bottom: .5rem; }
-.intro { margin: 1rem 0 1.3rem; }
-.btns, .links { display: flex; gap: .9rem; flex-wrap: wrap; margin-top: 1.1rem; }
+.hero h2 { font-size: clamp(.92rem, 1.4vw, 1.15rem); color: var(--acc); margin-bottom: .45rem; }
+.intro { margin: .9rem 0 1.2rem; }
+.btns, .links { display: flex; gap: .85rem; flex-wrap: wrap; margin-top: 1rem; }
 .links a { font-size: .78rem; text-transform: uppercase; letter-spacing: .14em; }
 .btn {
   display: inline-block;
   background: var(--acc); color: var(--btn-text);
   border: 1px solid var(--acc);
-  padding: 12px 22px; border-radius: 4px;
-  font-family: var(--font-mono); font-weight: 700; font-size: .88rem;
+  padding: 11px 20px; border-radius: 4px;
+  font-family: var(--font-mono); font-weight: 700; font-size: .86rem;
   text-decoration: none; cursor: pointer;
 }
 .btn.ghost { background: transparent; color: var(--frost); border: 1px solid var(--border); }
@@ -161,8 +183,8 @@ h1, .type-hero {
 .photo {
   position: relative; flex: 0 0 auto;
   border: 1px solid var(--acc);
-  border-radius: 6px;
-  background: rgba(2, 8, 4, .92);
+  border-radius: 4px;
+  background: #000000;
   padding: 10px 12px;
   box-shadow: var(--shadow);
   overflow: hidden; cursor: default;
@@ -170,7 +192,7 @@ h1, .type-hero {
 body.owner-mode .photo { cursor: pointer; }
 .ascii-portrait {
   font-family: var(--font-mono);
-  font-size: clamp(4.8px, 0.95vw, 8.8px);
+  font-size: clamp(4.6px, 0.9vw, 8.4px);
   line-height: 1.05;
   letter-spacing: 0.08em;
   color: var(--acc);
@@ -180,7 +202,7 @@ body.owner-mode .photo { cursor: pointer; }
 }
 .photo-edit {
   position: absolute; inset: auto 0 0;
-  background: rgba(2, 8, 4, .88); color: var(--frost);
+  background: rgba(0, 0, 0, .9); color: var(--frost);
   font-size: .72rem; text-transform: uppercase; letter-spacing: .12em;
   text-align: center; padding: .4rem; display: none;
 }
@@ -188,24 +210,23 @@ body.owner-mode .photo:hover .photo-edit { display: block; }
 
 /* sections */
 .section {
-  max-width: min(1240px, 94vw); margin: 0 auto;
-  padding: clamp(40px, 5vw, 64px) clamp(16px, 3vw, 32px);
+  padding: clamp(32px, 4.5vw, 52px) clamp(16px, 3vw, 32px);
   border-top: 1px solid var(--border);
 }
 .title {
-  font-size: clamp(1.6rem, 3vw, 2.3rem);
-  line-height: 1.15; color: var(--frost); margin-bottom: 1.1rem;
+  font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+  line-height: 1.2; color: var(--frost); margin: .3rem 0 1rem;
 }
-.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.3rem; margin-top: 1.4rem; }
-.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.8rem; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; margin-top: 1.2rem; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.6rem; }
 .card {
-  background: color-mix(in srgb, var(--bg2) 72%, transparent);
+  background: var(--bg2);
   border: 1px solid var(--border);
-  border-radius: 6px; padding: 24px;
+  border-radius: 4px; padding: 22px;
 }
 .card:hover { border-color: var(--acc); }
-.card h3 { font-size: clamp(1.15rem, 1.8vw, 1.5rem); color: var(--frost); margin-bottom: .55rem; }
-.card .btn { margin-top: 1rem; }
+.card h3 { font-size: clamp(1.05rem, 1.6vw, 1.35rem); color: var(--frost); margin-bottom: .5rem; }
+.card .btn { margin-top: .9rem; }
 .tag {
   display: inline-block; font-size: .72rem; text-transform: uppercase; letter-spacing: .16em;
   background: rgba(0, 255, 65, .14); color: var(--acc);
@@ -218,7 +239,7 @@ body.owner-mode .photo:hover .photo-edit { display: block; }
 }
 .proof {
   position: relative; height: 96px;
-  border: 1px dashed var(--border); border-radius: 6px;
+  border: 1px dashed var(--border); border-radius: 4px;
   display: grid; place-items: center;
   font-size: .75rem; color: var(--slate); margin: .8rem 0;
   overflow: hidden; cursor: default;
@@ -231,8 +252,8 @@ body.owner-mode .owner-only { display: inline-block !important; }
 .proof img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* skills */
-.skillgroup { margin-top: 1.6rem; }
-.skillgroup h3 { font-size: .78rem; text-transform: uppercase; letter-spacing: .18em; color: var(--acc); margin-bottom: .65rem; }
+.skillgroup { margin-top: 1.5rem; }
+.skillgroup h3 { font-size: .78rem; text-transform: uppercase; letter-spacing: .18em; color: var(--acc); margin-bottom: .6rem; }
 .chip {
   display: inline-flex; align-items: center; gap: .6rem;
   background: transparent; border: 1px solid var(--border);
@@ -244,7 +265,7 @@ body.owner-mode .chip button { display: inline-block; }
 .chip button:hover { color: var(--acc); }
 .owner-skill-form {
   display: none; flex-wrap: wrap; gap: .6rem; align-items: center;
-  margin-top: 1.4rem; padding: 14px; border: 1px dashed var(--acc); border-radius: 6px;
+  margin-top: 1.4rem; padding: 14px; border: 1px dashed var(--acc); border-radius: 4px;
 }
 body.owner-mode .owner-skill-form { display: flex; }
 .owner-skill-form select, .owner-skill-form input {
@@ -267,13 +288,13 @@ body.owner-mode .owner-skill-form { display: flex; }
 .filters button.on, .filters button:hover { background: var(--acc); color: var(--btn-text); border-color: var(--acc); }
 
 /* timeline */
-.timeline { list-style: none; border-left: 1px solid var(--border); margin: 1.4rem 0 2.6rem 8px; padding-left: 1.4rem; }
-.timeline li { position: relative; margin-bottom: 1.5rem; }
+.timeline { list-style: none; border-left: 1px solid var(--border); margin: 1.4rem 0 2.4rem 8px; padding-left: 1.4rem; }
+.timeline li { position: relative; margin-bottom: 1.4rem; }
 .timeline li::before {
   content: ""; position: absolute; left: -1.75rem; top: .45rem;
   width: 10px; height: 10px; border-radius: 50%; background: var(--acc);
 }
-.timeline b { font-weight: 700; font-size: 1.05rem; color: var(--frost); }
+.timeline b { font-weight: 700; font-size: 1.02rem; color: var(--frost); }
 .timeline span { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .18em; color: var(--acc); margin: .2rem 0 .3rem; }
 
 /* form */
@@ -282,20 +303,20 @@ form { display: grid; gap: .45rem; }
 input, textarea {
   width: 100%; padding: 12px 14px;
   border-radius: 4px; border: 1px solid var(--border);
-  background: rgba(2, 8, 4, .55); color: var(--frost); font: inherit;
+  background: #000000; color: var(--frost); font: inherit;
 }
+[data-theme=light] input, [data-theme=light] textarea { background: #FFFFFF; }
 input::placeholder, textarea::placeholder { color: var(--slate); opacity: .55; }
 small { color: var(--acc); min-height: 1.1em; font-size: .75rem; }
 
 /* misc */
 footer {
-  max-width: min(1240px, 94vw); margin: 0 auto;
-  text-align: center; padding: 36px 24px;
+  text-align: center; padding: 28px 24px;
   border-top: 1px solid var(--border);
   font-size: .75rem; letter-spacing: .14em; color: var(--slate);
 }
 #top {
-  position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 15;
+  position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 25;
   width: 42px; height: 42px; border-radius: 4px;
   border: 1px solid var(--border);
   background: var(--bg2); color: var(--frost);
@@ -303,7 +324,7 @@ footer {
 }
 #top.show { display: block; }
 .modal {
-  position: fixed; inset: 0; background: rgba(2, 8, 4, .88);
+  position: fixed; inset: 0; background: rgba(0, 0, 0, .88);
   display: none; place-items: center; z-index: 40;
 }
 .modal.open { display: grid; }
@@ -319,7 +340,7 @@ footer {
 .owner-bar {
   position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%);
   z-index: 90; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap;
-  background: var(--bg2); border: 1px solid var(--acc); border-radius: 6px;
+  background: var(--bg2); border: 1px solid var(--acc); border-radius: 4px;
   padding: .55rem .9rem; box-shadow: var(--shadow);
 }
 .owner-bar[hidden] { display: none; }
@@ -330,33 +351,36 @@ body.owner-mode [data-edit]:focus { outline: 2px solid var(--acc); background: r
 
 /* Tablet */
 @media (max-width: 1024px) {
-  .hero { flex-direction: column-reverse; align-items: flex-start; padding-top: 96px; min-height: auto; }
-  .ascii-portrait { font-size: clamp(5px, 1.35vw, 8px); }
+  .hero { flex-direction: column-reverse; align-items: flex-start; }
+  .ascii-portrait { font-size: clamp(5px, 1.3vw, 7.8px); }
 }
 
 /* Mobile */
 @media (max-width: 640px) {
+  body { padding: 8px 0 32px; }
+  .terminal-window { width: 96vw; }
   .burger { display: block; }
   nav {
     position: absolute; top: 100%; left: 0; right: 0;
-    flex-direction: column; background: var(--bg);
+    flex-direction: column; background: var(--bg2);
     padding: 1rem 20px; border-bottom: 1px solid var(--border); display: none;
   }
   nav.open { display: flex; }
   .photo { max-width: 100%; padding: 8px; }
-  .ascii-portrait { font-size: clamp(3.8px, 1.48vw, 6.2px); letter-spacing: 0.04em; }
+  .ascii-portrait { font-size: clamp(3.6px, 1.4vw, 5.8px); letter-spacing: 0.04em; }
 }
 
 /* TV Browser (1600px+ / 10-foot UI) */
 @media (min-width: 1600px) {
   html { font-size: 20px; }
-  .hero, .section, footer { max-width: min(1520px, 90vw); }
-  .ascii-portrait { font-size: 9.5px; }
+  .terminal-window { width: min(1480px, 90vw); }
+  .ascii-portrait { font-size: 9px; }
   :focus-visible { outline-width: 4px; outline-offset: 5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   #matrixBg { display: none; }
+  .terminal-window { transform: scale(1); opacity: 1; transition: none; }
 }
 
 </style>
@@ -383,19 +407,23 @@ openPortal();</textarea>
   <div class="portal-screen" id="portalScreen">
     <p class="type-eyebrow">// PORTAL OPENED</p>
     <div class="portal-title" id="portalType"></div>
-    <p class="portal-sub" id="portalHint" hidden>Click or press Enter to view CV</p>
+    <p class="portal-sub" id="portalHint" hidden>Click or press Enter to open console</p>
   </div>
 </div>
 
-<!-- NAVIGATION -->
-<header class="nav">
-  <a href="#home" class="logo">Hari<span>.01</span></a>
+<!-- CENTERED TERMINAL CONSOLE -->
+<div class="terminal-window" id="terminalWindow">
+<header class="term-bar">
+  <div class="term-dots">
+    <span class="dot on"></span><span class="dot"></span><span class="dot"></span>
+    <a href="#home" class="logo">hari@matrix:~/<span>secret-folder</span></a>
+  </div>
   <button class="burger" id="burger" aria-label="Open menu">&#9776;</button>
   <nav id="menu">
-    <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
-    <a href="#achievements">Achievements</a><a href="#projects">Projects</a>
-    <a href="#certifications">Certifications</a><a href="#activities">Education</a>
-    <a href="#contact">Contact</a>
+    <a href="#home">whoami</a><a href="#about">about</a><a href="#skills">skills</a>
+    <a href="#achievements">records</a><a href="#projects">projects</a>
+    <a href="#certifications">certs</a><a href="#activities">edu</a>
+    <a href="#contact">contact</a>
     <button id="theme" class="icon-btn" aria-label="Toggle theme">&#9788;</button>
   </nav>
 </header>
@@ -404,14 +432,14 @@ openPortal();</textarea>
 <!-- HERO -->
 <section id="home" class="hero">
   <div class="hero-text">
-    <p class="type-eyebrow" data-type>// IDENTITY_01 : FOUND</p>
+    <p class="type-eyebrow" data-type>hari@matrix:~$ whoami</p>
     <h1 class="type-hero" data-type>B Harisankar</h1>
     <h2 data-type>BCA Student &middot; Generative AI &amp; Technology Management</h2>
     <p class="muted" data-type>1st Year &middot; Jain University, Kochi</p>
     <p class="intro" data-type>An enthusiastic BCA student passionate about programming, technology, problem-solving, and building creative digital solutions. Currently exploring computer science and developing practical skills through projects and continuous learning.</p>
     <div class="btns">
-      <a class="btn" href="#projects">View My Projects</a>
-      <a class="btn ghost" href="resume.pdf" download>Download CV</a>
+      <a class="btn" href="#projects">./view_projects.sh</a>
+      <a class="btn ghost" href="resume.pdf" download>cat resume.pdf</a>
     </div>
     <div class="links"><a href="https://github.com/harisankar1705" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/b-harisankar-260280422" target="_blank" rel="noopener">LinkedIn</a></div>
   </div>
@@ -423,6 +451,7 @@ openPortal();</textarea>
 
 <!-- ABOUT -->
 <section id="about" class="section">
+  <p class="cmd-line" data-type>hari@matrix:~$ cat about.txt</p>
   <h2 class="title" data-type>// 01. About Me</h2>
   <div class="grid3">
     <article class="card"><h3 data-type>Education</h3><p data-type>First-year student pursuing Bachelor in Computer Applications &mdash; Generative AI and Technology Management at Jain University, Kochi.</p></article>
@@ -434,7 +463,8 @@ openPortal();</textarea>
 </section>
 
 <!-- SKILLS -->
-<section id="skills" class="section alt">
+<section id="skills" class="section">
+  <p class="cmd-line" data-type>hari@matrix:~$ ls -la skills/</p>
   <h2 class="title" data-type>// 02. Technical Skills</h2>
   <p class="muted" data-type>Core languages, web technologies, CS fundamentals, and tools.</p>
   <div id="skillBox"></div>
@@ -452,7 +482,8 @@ openPortal();</textarea>
 </section>
 
 <!-- ACHIEVEMENTS -->
-<section id="achievements" class="section ach">
+<section id="achievements" class="section">
+  <p class="cmd-line" data-type>hari@matrix:~$ cat achievements.log</p>
   <h2 class="title" data-type>// 03. Achievements</h2>
   <p class="muted" data-type>Milestones, hackathons, and continuous learning records.</p>
   <div class="filters" id="filters"></div>
@@ -461,12 +492,14 @@ openPortal();</textarea>
 
 <!-- PROJECTS -->
 <section id="projects" class="section">
+  <p class="cmd-line" data-type>hari@matrix:~$ ls projects/</p>
   <h2 class="title" data-type>// 04. Projects</h2>
   <div class="grid3" id="projGrid"></div>
 </section>
 
 <!-- CERTIFICATIONS -->
-<section id="certifications" class="section alt">
+<section id="certifications" class="section">
+  <p class="cmd-line" data-type>hari@matrix:~$ ls certs/</p>
   <h2 class="title" data-type>// 05. Certifications</h2>
   <div class="grid3" id="certGrid"></div>
   <div id="ownerCertForm" class="owner-skill-form">
@@ -479,6 +512,7 @@ openPortal();</textarea>
 
 <!-- ACTIVITIES + EDUCATION -->
 <section id="activities" class="section">
+  <p class="cmd-line" data-type>hari@matrix:~$ cat education.log</p>
   <h2 class="title" data-type>// 06. Workshops &amp; Activities</h2>
   <ul class="timeline">
     <li><b data-type>Sample: College workshop</b><span>Add date</span><p data-type>Describe what you learned.</p></li>
@@ -494,7 +528,8 @@ openPortal();</textarea>
 </section>
 
 <!-- CONTACT -->
-<section id="contact" class="section alt">
+<section id="contact" class="section">
+  <p class="cmd-line" data-type>hari@matrix:~$ ./contact.sh</p>
   <h2 class="title" data-type>// 08. Contact</h2>
   <div class="grid2">
     <div>
@@ -521,6 +556,8 @@ openPortal();</textarea>
 </main>
 
 <footer>&copy; 2026 B Harisankar &middot; <button id="ownerBtn" class="owner-link" type="button" aria-label="Owner edit mode">Owner</button></footer>
+</div>
+
 <div id="ownerBar" class="owner-bar" hidden>
   <span>Owner Mode</span>
   <button class="btn" id="saveEdits" type="button">Save</button>
@@ -619,8 +656,8 @@ if (matrixCanvas && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   addEventListener("resize", resizeMatrix, { passive: true });
   setInterval(() => {
     ctx.fillStyle = document.documentElement.dataset.theme === "light"
-      ? "rgba(238, 247, 240, 0.12)"
-      : "rgba(2, 8, 4, 0.1)";
+      ? "rgba(237, 247, 239, 0.12)"
+      : "rgba(0, 0, 0, 0.12)";
     ctx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
     ctx.fillStyle = document.documentElement.dataset.theme === "light" ? "#007A1F" : "#00FF41";
     ctx.font = "15px monospace";
@@ -645,7 +682,9 @@ function enterCV() {
   if (portalEntered) return;
   portalEntered = true;
   debugGate.classList.add("hidden");
-  setTimeout(() => { debugGate.style.display = "none"; }, 500);
+  const term = $("#terminalWindow");
+  if (term) requestAnimationFrame(() => term.classList.add("console-open"));
+  setTimeout(() => { debugGate.style.display = "none"; }, 450);
   startScrollTyping();
 }
 

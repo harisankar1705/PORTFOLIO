@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>B Harisankar | Matrix Secret CV</title>
+<title>hari@matrix:~/secret-folder — B Harisankar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -31,19 +31,23 @@ openPortal();</textarea>
   <div class="portal-screen" id="portalScreen">
     <p class="type-eyebrow">// PORTAL OPENED</p>
     <div class="portal-title" id="portalType"></div>
-    <p class="portal-sub" id="portalHint" hidden>Click or press Enter to view CV</p>
+    <p class="portal-sub" id="portalHint" hidden>Click or press Enter to open console</p>
   </div>
 </div>
 
-<!-- NAVIGATION -->
-<header class="nav">
-  <a href="#home" class="logo">Hari<span>.01</span></a>
+<!-- CENTERED TERMINAL CONSOLE -->
+<div class="terminal-window" id="terminalWindow">
+<header class="term-bar">
+  <div class="term-dots">
+    <span class="dot on"></span><span class="dot"></span><span class="dot"></span>
+    <a href="#home" class="logo">hari@matrix:~/<span>secret-folder</span></a>
+  </div>
   <button class="burger" id="burger" aria-label="Open menu">&#9776;</button>
   <nav id="menu">
-    <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
-    <a href="#achievements">Achievements</a><a href="#projects">Projects</a>
-    <a href="#certifications">Certifications</a><a href="#activities">Education</a>
-    <a href="#contact">Contact</a>
+    <a href="#home">whoami</a><a href="#about">about</a><a href="#skills">skills</a>
+    <a href="#achievements">records</a><a href="#projects">projects</a>
+    <a href="#certifications">certs</a><a href="#activities">edu</a>
+    <a href="#contact">contact</a>
     <button id="theme" class="icon-btn" aria-label="Toggle theme">&#9788;</button>
   </nav>
 </header>
@@ -52,14 +56,14 @@ openPortal();</textarea>
 <!-- HERO -->
 <section id="home" class="hero">
   <div class="hero-text">
-    <p class="type-eyebrow" data-type>// IDENTITY_01 : FOUND</p>
+    <p class="type-eyebrow" data-type>hari@matrix:~$ whoami</p>
     <h1 class="type-hero" data-type>B Harisankar</h1>
     <h2 data-type>BCA Student &middot; Generative AI &amp; Technology Management</h2>
     <p class="muted" data-type>1st Year &middot; Jain University, Kochi</p>
     <p class="intro" data-type>An enthusiastic BCA student passionate about programming, technology, problem-solving, and building creative digital solutions. Currently exploring computer science and developing practical skills through projects and continuous learning.</p>
     <div class="btns">
-      <a class="btn" href="#projects">View My Projects</a>
-      <a class="btn ghost" href="resume.pdf" download>Download CV</a>
+      <a class="btn" href="#projects">./view_projects.sh</a>
+      <a class="btn ghost" href="resume.pdf" download>cat resume.pdf</a>
     </div>
     <div class="links"><a href="https://github.com/harisankar1705" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/b-harisankar-260280422" target="_blank" rel="noopener">LinkedIn</a></div>
   </div>
@@ -71,6 +75,7 @@ openPortal();</textarea>
 
 <!-- ABOUT -->
 <section id="about" class="section">
+  <p class="cmd-line" data-type>hari@matrix:~$ cat about.txt</p>
   <h2 class="title" data-type>// 01. About Me</h2>
   <div class="grid3">
     <article class="card"><h3 data-type>Education</h3><p data-type>First-year student pursuing Bachelor in Computer Applications &mdash; Generative AI and Technology Management at Jain University, Kochi.</p></article>
@@ -82,7 +87,8 @@ openPortal();</textarea>
 </section>
 
 <!-- SKILLS -->
-<section id="skills" class="section alt">
+<section id="skills" class="section">
+  <p class="cmd-line" data-type>hari@matrix:~$ ls -la skills/</p>
   <h2 class="title" data-type>// 02. Technical Skills</h2>
   <p class="muted" data-type>Core languages, web technologies, CS fundamentals, and tools.</p>
   <div id="skillBox"></div>
@@ -100,7 +106,8 @@ openPortal();</textarea>
 </section>
 
 <!-- ACHIEVEMENTS -->
-<section id="achievements" class="section ach">
+<section id="achievements" class="section">
+  <p class="cmd-line" data-type>hari@matrix:~$ cat achievements.log</p>
   <h2 class="title" data-type>// 03. Achievements</h2>
   <p class="muted" data-type>Milestones, hackathons, and continuous learning records.</p>
   <div class="filters" id="filters"></div>
@@ -109,12 +116,14 @@ openPortal();</textarea>
 
 <!-- PROJECTS -->
 <section id="projects" class="section">
+  <p class="cmd-line" data-type>hari@matrix:~$ ls projects/</p>
   <h2 class="title" data-type>// 04. Projects</h2>
   <div class="grid3" id="projGrid"></div>
 </section>
 
 <!-- CERTIFICATIONS -->
-<section id="certifications" class="section alt">
+<section id="certifications" class="section">
+  <p class="cmd-line" data-type>hari@matrix:~$ ls certs/</p>
   <h2 class="title" data-type>// 05. Certifications</h2>
   <div class="grid3" id="certGrid"></div>
   <div id="ownerCertForm" class="owner-skill-form">
@@ -127,6 +136,7 @@ openPortal();</textarea>
 
 <!-- ACTIVITIES + EDUCATION -->
 <section id="activities" class="section">
+  <p class="cmd-line" data-type>hari@matrix:~$ cat education.log</p>
   <h2 class="title" data-type>// 06. Workshops &amp; Activities</h2>
   <ul class="timeline">
     <li><b data-type>Sample: College workshop</b><span>Add date</span><p data-type>Describe what you learned.</p></li>
@@ -142,7 +152,8 @@ openPortal();</textarea>
 </section>
 
 <!-- CONTACT -->
-<section id="contact" class="section alt">
+<section id="contact" class="section">
+  <p class="cmd-line" data-type>hari@matrix:~$ ./contact.sh</p>
   <h2 class="title" data-type>// 08. Contact</h2>
   <div class="grid2">
     <div>
@@ -169,6 +180,8 @@ openPortal();</textarea>
 </main>
 
 <footer>&copy; 2026 B Harisankar &middot; <button id="ownerBtn" class="owner-link" type="button" aria-label="Owner edit mode">Owner</button></footer>
+</div>
+
 <div id="ownerBar" class="owner-bar" hidden>
   <span>Owner Mode</span>
   <button class="btn" id="saveEdits" type="button">Save</button>

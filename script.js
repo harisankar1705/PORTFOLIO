@@ -86,8 +86,8 @@ if (matrixCanvas && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   addEventListener("resize", resizeMatrix, { passive: true });
   setInterval(() => {
     ctx.fillStyle = document.documentElement.dataset.theme === "light"
-      ? "rgba(238, 247, 240, 0.12)"
-      : "rgba(2, 8, 4, 0.1)";
+      ? "rgba(237, 247, 239, 0.12)"
+      : "rgba(0, 0, 0, 0.12)";
     ctx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
     ctx.fillStyle = document.documentElement.dataset.theme === "light" ? "#007A1F" : "#00FF41";
     ctx.font = "15px monospace";
@@ -112,7 +112,9 @@ function enterCV() {
   if (portalEntered) return;
   portalEntered = true;
   debugGate.classList.add("hidden");
-  setTimeout(() => { debugGate.style.display = "none"; }, 500);
+  const term = $("#terminalWindow");
+  if (term) requestAnimationFrame(() => term.classList.add("console-open"));
+  setTimeout(() => { debugGate.style.display = "none"; }, 450);
   startScrollTyping();
 }
 
