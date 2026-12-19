@@ -14,6 +14,9 @@ const achievements = [
   ["Leadership","SAMPLE: Peer-learning session","Describe what you taught.","2026"]
 ];
 const projects = [
+  ["Periyar Sakshi","Live deployed web project.","HTML, CSS, JavaScript","#","https://6ab4e7e7fc4bf129dfd7ee46--periyar-sakshi.netlify.app/","proj-periyar-sakshi"],
+  ["Periyar Sakshi (Admin)","Admin portal for managing Periyar Sakshi.","HTML, CSS, JavaScript","#","https://periyar-sakshi-admin.netlify.app/","proj-periyar-sakshi-admin"],
+  ["K-Parcel","Parcel service web app for KSRTC.","Web App","#","https://k-parcel-190926.netlify.app/","proj-k-parcel"],
   ["Personal Portfolio Website","This website.","HTML, CSS, JavaScript","#","#"],
   ["Simple Calculator","Basic arithmetic calculator.","HTML, CSS, JavaScript","#","#"],
   ["Student Record Manager","Add, search and delete student records.","Python","#","#"],
@@ -206,6 +209,31 @@ function openImgPicker(slot) {
   $("#imgPicker").click();
 }
 
+function compressImage(dataUrl, cb, maxW = 900, quality = 0.72) {
+  const img = new Image();
+  img.onload = () => {
+    const scale = Math.min(1, maxW / img.width);
+    const w = Math.max(1, Math.round(img.width * scale));
+    const h = Math.max(1, Math.round(img.height * scale));
+    const c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    c.getContext("2d").drawImage(img, 0, 0, w, h);
+    cb(c.toDataURL("image/jpeg", quality));
+  };
+  img.src = dataUrl;
+}
+
+function saveImgsSafe(statusEl) {
+  try {
+    localStorage.setItem(IMG_KEY, JSON.stringify(savedImgs));
+    return true;
+  } catch (err) {
+    if (statusEl) statusEl.textContent = "Storage full! Try a smaller image or delete old certificates.";
+    else alert("Browser storage is full! Try a smaller image.");
+    return false;
+  }
+}
+
 $("#imgPicker").addEventListener("change", e => {
   const file = e.target.files[0];
   if (!file || !activeSlot) return;
@@ -214,13 +242,16 @@ $("#imgPicker").addEventListener("change", e => {
     if (activeSlot === "profile") {
       imageToBinaryAscii(reader.result, ascii => {
         savedImgs.profileAscii = ascii;
-        try { localStorage.setItem(IMG_KEY, JSON.stringify(savedImgs)); } catch {}
+        saveImgsSafe();
         applySavedImages();
       });
     } else {
-      savedImgs[activeSlot] = reader.result;
-      try { localStorage.setItem(IMG_KEY, JSON.stringify(savedImgs)); } catch {}
-      applySavedImages();
+      compressImage(reader.result, compressed => {
+        savedImgs[activeSlot] = compressed;
+        saveImgsSafe();
+        applySavedImages();
+        if (typeof drawCerts === "function") drawCerts();
+      });
     }
   };
   reader.readAsDataURL(file);
@@ -287,7 +318,99 @@ $("#filters").addEventListener("click", e => {
   e.target.classList.add("on"); drawAch(e.target.textContent);
 });
 
-/* ---- Projects and certificates ---- */
+/* ---- Projects (Owner-only add/edit/delete + persistence) ---- */
+const PROJ_KEY = "portfolio_projects";
+try {
+  const savedProjs = JSON.parse(localStorage.getItem(PROJ_KEY) || "null");
+  if (Array.isArray(savedProjs)) { projects.length = 0; projects.push(...savedProjs); }
+} catch {}
+function saveProjs() {
+  try { localStorage.setItem(PROJ_KEY, JSON.stringify(projects)); } catch {}
+}
+let editingProjIdx = null;
+
+function drawProjects() {
+  const isOwner = document.body.classList.contains("owner-mode");
+  $("#projGrid").innerHTML = projects.map((p, i) => {
+    const pid = p[5] || `proj-${i}`;
+    return `<article class="card">
+      <div class="proof" data-img="${esc(pid)}">${isOwner ? "Click to add/change preview image" : "Preview image"}</div>
+      <h3>${esc(p[0])}</h3>
+      <p>${esc(p[1])}</p>
+      <p class="sample">${esc(p[2])}</p>
+      <div class="btns">
+        <a class="btn ghost" href="${esc(p[3] || "#")}" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="${esc(p[4] || "#")}" target="_blank" rel="noopener">Live Demo</a>
+        <button class="btn ghost owner-only" type="button" data-edit-proj="${i}">Edit</button>
+        <button class="btn ghost owner-only" type="button" data-del-proj="${i}">Delete</button>
+      </div>
+    </article>`;
+  }).join("");
+  applySavedImages();
+}
+
+function resetProjForm() {
+  editingProjIdx = null;
+  $("#projTitle").value = "";
+  $("#projDesc").value = "";
+  $("#projTech").value = "";
+  $("#projGit").value = "";
+  $("#projDemo").value = "";
+  $("#addProjBtn").textContent = "Add Project";
+  $("#cancelProjBtn").hidden = true;
+}
+
+$("#projGrid").addEventListener("click", e => {
+  if (e.target.dataset.editProj !== undefined) {
+    if (!document.body.classList.contains("owner-mode")) return;
+    const i = Number(e.target.dataset.editProj);
+    const p = projects[i];
+    editingProjIdx = i;
+    $("#projTitle").value = p[0] || "";
+    $("#projDesc").value = p[1] || "";
+    $("#projTech").value = p[2] || "";
+    $("#projGit").value = p[3] || "";
+    $("#projDemo").value = p[4] || "";
+    $("#addProjBtn").textContent = "Update Project";
+    $("#cancelProjBtn").hidden = false;
+    $("#ownerProjForm").scrollIntoView({ behavior: "smooth", block: "center" });
+    $("#projTitle").focus();
+    return;
+  }
+  if (e.target.dataset.delProj !== undefined) {
+    if (!document.body.classList.contains("owner-mode")) return;
+    projects.splice(Number(e.target.dataset.delProj), 1);
+    saveProjs();
+    drawProjects();
+    $("#projStatus").textContent = "Project deleted.";
+  }
+});
+
+$("#addProjBtn").addEventListener("click", () => {
+  if (!document.body.classList.contains("owner-mode")) return;
+  const title = $("#projTitle").value.trim();
+  const desc = $("#projDesc").value.trim() || "Project description.";
+  const tech = $("#projTech").value.trim() || "Tech stack";
+  const git = $("#projGit").value.trim() || "#";
+  const demo = $("#projDemo").value.trim() || "#";
+  if (!title) { $("#projStatus").textContent = "Enter a project title."; return; }
+  if (editingProjIdx !== null) {
+    const oldId = projects[editingProjIdx][5] || `proj-${editingProjIdx}`;
+    projects[editingProjIdx] = [title, desc, tech, git, demo, oldId];
+    $("#projStatus").textContent = "Project updated!";
+  } else {
+    projects.push([title, desc, tech, git, demo, "proj-" + Date.now()]);
+    $("#projStatus").textContent = "Project added!";
+  }
+  saveProjs();
+  resetProjForm();
+  drawProjects();
+});
+
+$("#cancelProjBtn").addEventListener("click", resetProjForm);
+drawProjects();
+
+/* ---- Certificates (Owner-only add/delete + thumbnail + persistence) ---- */
 const CERT_KEY = "portfolio_certs";
 try {
   const savedCerts = JSON.parse(localStorage.getItem(CERT_KEY) || "null");
@@ -297,29 +420,49 @@ function saveCerts() {
   try { localStorage.setItem(CERT_KEY, JSON.stringify(certs)); } catch {}
 }
 
-$("#projGrid").innerHTML = projects.map((p, i) =>
-  `<article class="card"><div class="proof" data-img="proj-${i}">Preview image</div><h3>${p[0]}</h3><p>${p[1]}</p><p class="sample">${p[2]}</p><div class="btns"><a class="btn ghost" href="${p[3]}">GitHub</a><a class="btn" href="${p[4]}">Live Demo</a></div></article>`).join("");
+function certImgKey(c, i) {
+  return c[3] || `cert-${i}`;
+}
 
 function drawCerts() {
-  $("#certGrid").innerHTML = certs.map((c, i) =>
-    `<article class="card"><h3>${esc(c[0])}</h3><p class="muted">${esc(c[1])} &middot; ${esc(c[2])}</p><div class="btns"><button class="btn ghost" data-c="${i}">View Certificate</button><button class="btn ghost owner-only" data-del-cert="${i}">Delete</button></div></article>`).join("");
+  const isOwner = document.body.classList.contains("owner-mode");
+  $("#certGrid").innerHTML = certs.map((c, i) => {
+    const key = certImgKey(c, i);
+    const hasImg = Boolean(savedImgs[key]);
+    return `<article class="card">
+      <div class="proof ${hasImg ? "has-img" : ""}" data-img="${esc(key)}">${hasImg ? `<img src="${savedImgs[key]}" alt="${esc(c[0])}">` : (isOwner ? "Click to add/change certificate image" : "Certificate image")}</div>
+      <h3>${esc(c[0])}</h3>
+      <p class="muted">${esc(c[1])} &middot; ${esc(c[2])}</p>
+      <div class="btns">
+        <button class="btn ghost" type="button" data-c="${i}">View Certificate</button>
+        <button class="btn ghost owner-only" type="button" data-del-cert="${i}">Delete</button>
+      </div>
+    </article>`;
+  }).join("");
 }
 drawCerts();
 
 $("#certGrid").addEventListener("click", e => {
   if (e.target.dataset.delCert !== undefined) {
     if (!document.body.classList.contains("owner-mode")) return;
-    certs.splice(Number(e.target.dataset.delCert), 1);
+    const i = Number(e.target.dataset.delCert);
+    const key = certImgKey(certs[i], i);
+    certs.splice(i, 1);
+    delete savedImgs[key];
     saveCerts();
+    saveImgsSafe();
     drawCerts();
+    $("#certStatus").textContent = "Certificate deleted.";
     return;
   }
-  if (e.target.dataset.c) {
-    const idx = e.target.dataset.c;
+  if (e.target.dataset.c !== undefined) {
+    const idx = Number(e.target.dataset.c);
+    const c = certs[idx];
+    const key = certImgKey(c, idx);
     const isOwner = document.body.classList.contains("owner-mode");
-    $("#mTitle").textContent = certs[idx][0];
+    $("#mTitle").textContent = c[0];
     const mp = $("#mProof");
-    mp.dataset.img = `cert-${idx}`;
+    mp.dataset.img = key;
     mp.classList.remove("has-img");
     mp.textContent = isOwner ? "Click to add/change certificate image" : "Certificate image";
     applySavedImages();
@@ -331,13 +474,33 @@ $("#addCertBtn").addEventListener("click", () => {
   const title = $("#certTitle").value.trim();
   const org = $("#certOrg").value.trim() || "Organisation";
   const date = $("#certDate").value.trim() || "2026";
-  if (!title) return;
-  certs.push([title, org, date]);
-  $("#certTitle").value = "";
-  $("#certOrg").value = "";
-  $("#certDate").value = "";
-  saveCerts();
-  drawCerts();
+  if (!title) { $("#certStatus").textContent = "Enter a certificate title."; return; }
+  const id = "cert-" + Date.now();
+  const fileInput = $("#certImgInput");
+  const file = fileInput && fileInput.files ? fileInput.files[0] : null;
+  const finalize = () => {
+    certs.push([title, org, date, id]);
+    saveCerts();
+    drawCerts();
+    $("#certTitle").value = "";
+    $("#certOrg").value = "";
+    $("#certDate").value = "";
+    if (fileInput) fileInput.value = "";
+    $("#certStatus").textContent = `Added "${title}"!`;
+  };
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      compressImage(reader.result, compressed => {
+        savedImgs[id] = compressed;
+        saveImgsSafe($("#certStatus"));
+        finalize();
+      });
+    };
+    reader.readAsDataURL(file);
+  } else {
+    finalize();
+  }
 });
 $("#mClose").onclick = () => $("#modal").classList.remove("open");
 $("#modal").onclick = e => { if (e.target.id === "modal") e.target.classList.remove("open"); };
@@ -458,6 +621,9 @@ function setOwnerMode(on) {
   document.body.classList.toggle("owner-mode", on);
   $("#ownerBar").hidden = !on;
   editNodes.forEach(el => { el.contentEditable = on ? "true" : "false"; });
+  drawProjects();
+  drawCerts();
+  drawAch(document.querySelector("#filters button.on")?.textContent || "All");
 }
 
 function unlockOwner() {
@@ -492,10 +658,12 @@ $("#saveEdits").addEventListener("click", () => {
 });
 
 $("#resetEdits").addEventListener("click", () => {
-  if (!confirm("Reset all rewritten text, skills, and certificates back to original?")) return;
+  if (!confirm("Reset all rewritten text, projects, skills, and certificates back to original?")) return;
   localStorage.removeItem(EDIT_KEY);
   localStorage.removeItem(SKILL_KEY);
+  localStorage.removeItem(PROJ_KEY);
   localStorage.removeItem(CERT_KEY);
+  localStorage.removeItem(IMG_KEY);
   location.reload();
 });
 

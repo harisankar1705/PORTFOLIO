@@ -119,6 +119,16 @@ openPortal();</textarea>
   <p class="cmd-line" data-type>hari@matrix:~$ ls projects/</p>
   <h2 class="title" data-type>// 04. Projects</h2>
   <div class="grid3" id="projGrid"></div>
+  <div id="ownerProjForm" class="owner-skill-form">
+    <input id="projTitle" placeholder="Project title" aria-label="Project title">
+    <input id="projDesc" placeholder="Short description" aria-label="Project description">
+    <input id="projTech" placeholder="Tech (e.g. HTML, CSS, JS)" aria-label="Project technologies">
+    <input id="projGit" placeholder="GitHub URL" aria-label="GitHub URL">
+    <input id="projDemo" placeholder="Live Demo URL" aria-label="Live Demo URL">
+    <button class="btn" id="addProjBtn" type="button">Add Project</button>
+    <button class="btn ghost" id="cancelProjBtn" type="button" hidden>Cancel</button>
+  </div>
+  <p id="projStatus" class="muted" aria-live="polite"></p>
 </section>
 
 <!-- CERTIFICATIONS -->
@@ -130,8 +140,10 @@ openPortal();</textarea>
     <input id="certTitle" placeholder="Certificate title" aria-label="Certificate title">
     <input id="certOrg" placeholder="Organisation (e.g. Coursera)" aria-label="Organisation">
     <input id="certDate" placeholder="Date (e.g. 2026)" aria-label="Date">
+    <input id="certImgInput" type="file" accept="image/*" aria-label="Certificate image file">
     <button class="btn" id="addCertBtn" type="button">Add Certificate</button>
   </div>
+  <p id="certStatus" class="muted" aria-live="polite"></p>
 </section>
 
 <!-- ACTIVITIES + EDUCATION -->
