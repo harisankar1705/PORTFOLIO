@@ -186,12 +186,12 @@ function imageToBinaryAscii(dataUrl, cb) {
 
 function applySavedImages() {
   const asciiEl = $("#asciiPortrait");
+  const realEl = $("#profileImg");
   if (asciiEl) {
-    if (savedImgs.profileAscii) {
-      asciiEl.textContent = savedImgs.profileAscii;
-    } else {
-      asciiEl.textContent = DEFAULT_PORTRAIT;
-    }
+    asciiEl.textContent = savedImgs.profileAscii || DEFAULT_PORTRAIT;
+  }
+  if (realEl && savedImgs.profile) {
+    realEl.src = savedImgs.profile;
   }
   document.querySelectorAll(".proof[data-img]").forEach(el => {
     const src = savedImgs[el.dataset.img];
@@ -240,10 +240,13 @@ $("#imgPicker").addEventListener("change", e => {
   const reader = new FileReader();
   reader.onload = () => {
     if (activeSlot === "profile") {
-      imageToBinaryAscii(reader.result, ascii => {
-        savedImgs.profileAscii = ascii;
-        saveImgsSafe();
-        applySavedImages();
+      compressImage(reader.result, compressed => {
+        savedImgs.profile = compressed;
+        imageToBinaryAscii(reader.result, ascii => {
+          savedImgs.profileAscii = ascii;
+          saveImgsSafe();
+          applySavedImages();
+        });
       });
     } else {
       compressImage(reader.result, compressed => {
@@ -257,6 +260,8 @@ $("#imgPicker").addEventListener("change", e => {
   reader.readAsDataURL(file);
 });
 
+$("#photoBox").addEventListener("pointerenter", () => $("#photoBox").classList.add("reveal-pic"));
+$("#photoBox").addEventListener("pointerleave", () => $("#photoBox").classList.remove("reveal-pic"));
 $("#photoBox").addEventListener("click", () => openImgPicker("profile"));
 $("#photoBox").addEventListener("keydown", e => {
   if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openImgPicker("profile"); }

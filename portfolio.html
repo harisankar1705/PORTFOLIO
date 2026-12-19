@@ -190,7 +190,16 @@ h1, .type-hero {
   overflow: hidden; cursor: default;
 }
 body.owner-mode .photo { cursor: pointer; }
+.profile-real {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: 55% center;
+  opacity: 0;
+  transition: opacity 30s linear;
+  pointer-events: none;
+}
 .ascii-portrait {
+  position: relative; z-index: 1;
   font-family: var(--font-mono);
   font-size: clamp(4.6px, 0.9vw, 8.4px);
   line-height: 1.05;
@@ -199,9 +208,15 @@ body.owner-mode .photo { cursor: pointer; }
   text-shadow: 0 0 6px rgba(0, 255, 65, .45);
   white-space: pre;
   user-select: none;
+  opacity: 1;
+  transition: opacity 30s linear;
 }
+.photo.reveal-pic .profile-real,
+.photo:hover .profile-real { opacity: 1; }
+.photo.reveal-pic .ascii-portrait,
+.photo:hover .ascii-portrait { opacity: 0; }
 .photo-edit {
-  position: absolute; inset: auto 0 0;
+  position: absolute; inset: auto 0 0; z-index: 2;
   background: rgba(0, 0, 0, .9); color: var(--frost);
   font-size: .72rem; text-transform: uppercase; letter-spacing: .12em;
   text-align: center; padding: .4rem; display: none;
@@ -444,6 +459,7 @@ openPortal();</textarea>
     <div class="links"><a href="https://github.com/harisankar1705" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/b-harisankar-260280422" target="_blank" rel="noopener">LinkedIn</a></div>
   </div>
   <div class="photo" id="photoBox" role="button" tabindex="0" aria-label="Binary 0 and 1 portrait of B Harisankar">
+    <img id="profileImg" class="profile-real" src="profile.jpg" alt="B Harisankar">
     <pre id="asciiPortrait" class="ascii-portrait"></pre>
     <span class="photo-edit">Change photo</span>
   </div>
@@ -780,12 +796,12 @@ function imageToBinaryAscii(dataUrl, cb) {
 
 function applySavedImages() {
   const asciiEl = $("#asciiPortrait");
+  const realEl = $("#profileImg");
   if (asciiEl) {
-    if (savedImgs.profileAscii) {
-      asciiEl.textContent = savedImgs.profileAscii;
-    } else {
-      asciiEl.textContent = DEFAULT_PORTRAIT;
-    }
+    asciiEl.textContent = savedImgs.profileAscii || DEFAULT_PORTRAIT;
+  }
+  if (realEl && savedImgs.profile) {
+    realEl.src = savedImgs.profile;
   }
   document.querySelectorAll(".proof[data-img]").forEach(el => {
     const src = savedImgs[el.dataset.img];
@@ -834,10 +850,13 @@ $("#imgPicker").addEventListener("change", e => {
   const reader = new FileReader();
   reader.onload = () => {
     if (activeSlot === "profile") {
-      imageToBinaryAscii(reader.result, ascii => {
-        savedImgs.profileAscii = ascii;
-        saveImgsSafe();
-        applySavedImages();
+      compressImage(reader.result, compressed => {
+        savedImgs.profile = compressed;
+        imageToBinaryAscii(reader.result, ascii => {
+          savedImgs.profileAscii = ascii;
+          saveImgsSafe();
+          applySavedImages();
+        });
       });
     } else {
       compressImage(reader.result, compressed => {
@@ -851,6 +870,8 @@ $("#imgPicker").addEventListener("change", e => {
   reader.readAsDataURL(file);
 });
 
+$("#photoBox").addEventListener("pointerenter", () => $("#photoBox").classList.add("reveal-pic"));
+$("#photoBox").addEventListener("pointerleave", () => $("#photoBox").classList.remove("reveal-pic"));
 $("#photoBox").addEventListener("click", () => openImgPicker("profile"));
 $("#photoBox").addEventListener("keydown", e => {
   if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openImgPicker("profile"); }
