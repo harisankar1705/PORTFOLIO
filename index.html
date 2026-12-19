@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <canvas id="matrixBg" aria-hidden="true"></canvas>
@@ -216,7 +216,25 @@ openPortal();</textarea>
 </div>
 <button id="top" aria-label="Back to top">&uarr;</button>
 <div id="modal" class="modal"><div class="card"><h3 id="mTitle"></h3><div class="proof" id="mProof">Certificate image</div><button class="btn" id="mClose">Close</button></div></div>
+<div id="showcasePopup" class="modal" role="dialog" aria-modal="true" aria-label="Projects and Certificates Showcase">
+  <div class="card showcase-card">
+    <div class="showcase-head">
+      <p class="type-eyebrow">// AUTO_HIGHLIGHT : PROJECTS &amp; CERTIFICATES</p>
+      <button class="btn ghost" id="showcaseClose" type="button">Close</button>
+    </div>
+    <div class="popup-split">
+      <div class="popup-col">
+        <h3>// Projects</h3>
+        <div id="popupProjects" class="popup-list"></div>
+      </div>
+      <div class="popup-col">
+        <h3>// Certificates</h3>
+        <div id="popupCerts" class="popup-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
 <input type="file" id="imgPicker" accept="image/*" hidden>
-<script src="script.js?v=7"></script>
+<script src="script.js?v=8"></script>
 </body>
 </html>

@@ -339,6 +339,46 @@ footer {
 }
 .modal.open { display: grid; }
 .modal .card { width: min(460px, 92vw); background: var(--bg2); }
+.modal .showcase-card {
+  width: min(980px, 94vw);
+  max-height: 86vh;
+  overflow-y: auto;
+  border-color: var(--acc);
+  box-shadow: var(--shadow);
+}
+.showcase-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+  padding-bottom: .9rem; margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.showcase-head .btn { margin-top: 0; padding: 8px 16px; font-size: .8rem; }
+.popup-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4rem;
+}
+.popup-col {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 16px;
+  background: rgba(0, 0, 0, .45);
+}
+.popup-col h3 { font-size: 1.05rem; color: var(--acc); margin-bottom: .8rem; }
+.popup-list { display: grid; gap: .75rem; }
+.popup-item {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 10px 12px;
+  background: var(--bg2);
+}
+.popup-item b { color: var(--frost); display: block; font-size: .9rem; }
+.popup-item small { display: block; margin-top: 2px; }
+.popup-item img { width: 100%; height: 84px; object-fit: cover; border-radius: 4px; margin-bottom: 6px; border: 1px solid var(--border); }
+.popup-item .btns { margin-top: .5rem; }
+.popup-item .btn { margin-top: 0; padding: 6px 12px; font-size: .76rem; }
+@media (max-width: 720px) {
+  .popup-split { grid-template-columns: 1fr; }
+}
 
 /* owner rewrite mode */
 .owner-link {
@@ -602,6 +642,24 @@ openPortal();</textarea>
 </div>
 <button id="top" aria-label="Back to top">&uarr;</button>
 <div id="modal" class="modal"><div class="card"><h3 id="mTitle"></h3><div class="proof" id="mProof">Certificate image</div><button class="btn" id="mClose">Close</button></div></div>
+<div id="showcasePopup" class="modal" role="dialog" aria-modal="true" aria-label="Projects and Certificates Showcase">
+  <div class="card showcase-card">
+    <div class="showcase-head">
+      <p class="type-eyebrow">// AUTO_HIGHLIGHT : PROJECTS &amp; CERTIFICATES</p>
+      <button class="btn ghost" id="showcaseClose" type="button">Close</button>
+    </div>
+    <div class="popup-split">
+      <div class="popup-col">
+        <h3>// Projects</h3>
+        <div id="popupProjects" class="popup-list"></div>
+      </div>
+      <div class="popup-col">
+        <h3>// Certificates</h3>
+        <div id="popupCerts" class="popup-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
 <input type="file" id="imgPicker" accept="image/*" hidden>
 <script>
 /* ===== YOUR DATA: edit these lists to customise the site ===== */
@@ -771,6 +829,25 @@ loadRandomChallenge();
 const scrambleBtn = $("#scrambleBtn");
 if (scrambleBtn) scrambleBtn.addEventListener("click", loadRandomChallenge);
 
+let showcaseTimer = null;
+function openShowcasePopup() {
+  const pop = $("#showcasePopup");
+  const pEl = $("#popupProjects");
+  const cEl = $("#popupCerts");
+  if (!pop || !pEl || !cEl) return;
+  pEl.innerHTML = projects.slice(0, 4).map(p => {
+    const live = p[4] && p[4] !== "#" ? `<a class="btn" href="${esc(p[4])}" target="_blank" rel="noopener">Live</a>` : "";
+    const git = p[3] && p[3] !== "#" ? `<a class="btn ghost" href="${esc(p[3])}" target="_blank" rel="noopener">GitHub</a>` : "";
+    return `<div class="popup-item"><b>${esc(p[0])}</b><small>${esc(p[1])}</small>${(live || git) ? `<div class="btns">${live}${git}</div>` : ""}</div>`;
+  }).join("");
+  cEl.innerHTML = certs.slice(0, 4).map((c, i) => {
+    const key = certImgKey(c, i);
+    const thumb = savedImgs[key] ? `<img src="${savedImgs[key]}" alt="${esc(c[0])}">` : "";
+    return `<div class="popup-item">${thumb}<b>${esc(c[0])}</b><small>${esc(c[1])} &middot; ${esc(c[2])}</small></div>`;
+  }).join("");
+  pop.classList.add("open");
+}
+
 function enterCV() {
   if (portalEntered) return;
   portalEntered = true;
@@ -779,6 +856,8 @@ function enterCV() {
   if (term) requestAnimationFrame(() => term.classList.add("console-open"));
   setTimeout(() => { debugGate.style.display = "none"; }, 450);
   startScrollTyping();
+  clearTimeout(showcaseTimer);
+  showcaseTimer = setTimeout(openShowcasePopup, 60000);
 }
 
 const DECODE_CHARS = "01@#$%&*!?/<>[]=+";
@@ -1222,6 +1301,13 @@ $("#addCertBtn").addEventListener("click", () => {
 });
 $("#mClose").onclick = () => $("#modal").classList.remove("open");
 $("#modal").onclick = e => { if (e.target.id === "modal") e.target.classList.remove("open"); };
+const scClose = $("#showcaseClose");
+const scPop = $("#showcasePopup");
+if (scClose && scPop) {
+  scClose.onclick = () => scPop.classList.remove("open");
+  scPop.onclick = e => { if (e.target.id === "showcasePopup") scPop.classList.remove("open"); };
+  addEventListener("keydown", e => { if (e.key === "Escape") scPop.classList.remove("open"); });
+}
 
 drawSkills(); drawAch("All"); applySavedImages();
 

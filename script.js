@@ -165,6 +165,25 @@ loadRandomChallenge();
 const scrambleBtn = $("#scrambleBtn");
 if (scrambleBtn) scrambleBtn.addEventListener("click", loadRandomChallenge);
 
+let showcaseTimer = null;
+function openShowcasePopup() {
+  const pop = $("#showcasePopup");
+  const pEl = $("#popupProjects");
+  const cEl = $("#popupCerts");
+  if (!pop || !pEl || !cEl) return;
+  pEl.innerHTML = projects.slice(0, 4).map(p => {
+    const live = p[4] && p[4] !== "#" ? `<a class="btn" href="${esc(p[4])}" target="_blank" rel="noopener">Live</a>` : "";
+    const git = p[3] && p[3] !== "#" ? `<a class="btn ghost" href="${esc(p[3])}" target="_blank" rel="noopener">GitHub</a>` : "";
+    return `<div class="popup-item"><b>${esc(p[0])}</b><small>${esc(p[1])}</small>${(live || git) ? `<div class="btns">${live}${git}</div>` : ""}</div>`;
+  }).join("");
+  cEl.innerHTML = certs.slice(0, 4).map((c, i) => {
+    const key = certImgKey(c, i);
+    const thumb = savedImgs[key] ? `<img src="${savedImgs[key]}" alt="${esc(c[0])}">` : "";
+    return `<div class="popup-item">${thumb}<b>${esc(c[0])}</b><small>${esc(c[1])} &middot; ${esc(c[2])}</small></div>`;
+  }).join("");
+  pop.classList.add("open");
+}
+
 function enterCV() {
   if (portalEntered) return;
   portalEntered = true;
@@ -173,6 +192,8 @@ function enterCV() {
   if (term) requestAnimationFrame(() => term.classList.add("console-open"));
   setTimeout(() => { debugGate.style.display = "none"; }, 450);
   startScrollTyping();
+  clearTimeout(showcaseTimer);
+  showcaseTimer = setTimeout(openShowcasePopup, 60000);
 }
 
 const DECODE_CHARS = "01@#$%&*!?/<>[]=+";
@@ -616,6 +637,13 @@ $("#addCertBtn").addEventListener("click", () => {
 });
 $("#mClose").onclick = () => $("#modal").classList.remove("open");
 $("#modal").onclick = e => { if (e.target.id === "modal") e.target.classList.remove("open"); };
+const scClose = $("#showcaseClose");
+const scPop = $("#showcasePopup");
+if (scClose && scPop) {
+  scClose.onclick = () => scPop.classList.remove("open");
+  scPop.onclick = e => { if (e.target.id === "showcasePopup") scPop.classList.remove("open"); };
+  addEventListener("keydown", e => { if (e.key === "Escape") scPop.classList.remove("open"); });
+}
 
 drawSkills(); drawAch("All"); applySavedImages();
 
