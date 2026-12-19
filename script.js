@@ -260,8 +260,18 @@ $("#imgPicker").addEventListener("change", e => {
   reader.readAsDataURL(file);
 });
 
-$("#photoBox").addEventListener("pointerenter", () => $("#photoBox").classList.add("reveal-pic"));
-$("#photoBox").addEventListener("pointerleave", () => $("#photoBox").classList.remove("reveal-pic"));
+$("#photoBox").addEventListener("pointerenter", () => {
+  $("#photoBox").classList.add("reveal-pic");
+  const realEl = $("#profileImg"), asciiEl = $("#asciiPortrait");
+  if (realEl) realEl.style.opacity = "1";
+  if (asciiEl) asciiEl.style.opacity = "0";
+});
+$("#photoBox").addEventListener("pointerleave", () => {
+  $("#photoBox").classList.remove("reveal-pic");
+  const realEl = $("#profileImg"), asciiEl = $("#asciiPortrait");
+  if (realEl) realEl.style.opacity = "0";
+  if (asciiEl) asciiEl.style.opacity = "1";
+});
 $("#photoBox").addEventListener("click", () => openImgPicker("profile"));
 $("#photoBox").addEventListener("keydown", e => {
   if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openImgPicker("profile"); }

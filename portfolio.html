@@ -458,9 +458,9 @@ openPortal();</textarea>
     </div>
     <div class="links"><a href="https://github.com/harisankar1705" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/b-harisankar-260280422" target="_blank" rel="noopener">LinkedIn</a></div>
   </div>
-  <div class="photo" id="photoBox" role="button" tabindex="0" aria-label="Binary 0 and 1 portrait of B Harisankar">
-    <img id="profileImg" class="profile-real" src="profile.jpg" alt="B Harisankar">
-    <pre id="asciiPortrait" class="ascii-portrait"></pre>
+  <div class="photo" id="photoBox" role="button" tabindex="0" aria-label="Binary 0 and 1 portrait of B Harisankar" style="position:relative;overflow:hidden;">
+    <img id="profileImg" class="profile-real" src="profile.jpg" alt="B Harisankar" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% center;opacity:0;transition:opacity 30s linear;pointer-events:none;">
+    <pre id="asciiPortrait" class="ascii-portrait" style="position:relative;z-index:1;margin:0;opacity:1;transition:opacity 30s linear;"></pre>
     <span class="photo-edit">Change photo</span>
   </div>
 </section>
@@ -870,8 +870,18 @@ $("#imgPicker").addEventListener("change", e => {
   reader.readAsDataURL(file);
 });
 
-$("#photoBox").addEventListener("pointerenter", () => $("#photoBox").classList.add("reveal-pic"));
-$("#photoBox").addEventListener("pointerleave", () => $("#photoBox").classList.remove("reveal-pic"));
+$("#photoBox").addEventListener("pointerenter", () => {
+  $("#photoBox").classList.add("reveal-pic");
+  const realEl = $("#profileImg"), asciiEl = $("#asciiPortrait");
+  if (realEl) realEl.style.opacity = "1";
+  if (asciiEl) asciiEl.style.opacity = "0";
+});
+$("#photoBox").addEventListener("pointerleave", () => {
+  $("#photoBox").classList.remove("reveal-pic");
+  const realEl = $("#profileImg"), asciiEl = $("#asciiPortrait");
+  if (realEl) realEl.style.opacity = "0";
+  if (asciiEl) asciiEl.style.opacity = "1";
+});
 $("#photoBox").addEventListener("click", () => openImgPicker("profile"));
 $("#photoBox").addEventListener("keydown", e => {
   if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openImgPicker("profile"); }
